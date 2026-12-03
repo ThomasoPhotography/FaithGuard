@@ -2,10 +2,10 @@
 Read me first. Keep short. Tick `[x]` then prune.
 
 ## Blocking questions for the owner
-- [ ] Palette: PDF design system v2.5 says `#0A0B0D` / `#D9A94C`; brief says `#121316` / `#D4AF37`. Using brief (decisions D1). Confirm.
-- [ ] Language switcher: brief wants footer switcher; PDF non-negotiable says none at launch (EN only). Not built until answered (D2).
-- [ ] Policies: brief wants an Admin Policy Editor; PDF says published policies are create/delete only. Provisional rule in D3. Confirm.
-- [ ] Email verification: PDF shows an unverified-account state; brief only requires an active-account check. Verification flow deferred (D4).
+- [x] Palette: PDF design system v2.5 selected: `#0A0B0D` / `#D9A94C` (D1).
+- [x] Language switcher: English only at launch (D2).
+- [x] Policies: published policies are immutable; every change publishes as a new version (D3).
+- [x] Email verification: deferred until later (D4).
 
 ## Engineering
 - [x] Fix registration GET endpoint and POST flow

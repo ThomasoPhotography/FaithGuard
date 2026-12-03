@@ -6,7 +6,7 @@
 - Add FaithGuard schema, authentication, shared UI, and home page.
 
 ### Changed
-- N/A
+- Resolve FaithGuard palette, language, policy, and verification decisions.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
