@@ -1,0 +1,53 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    color: var(--color-text);
+    background: var(--color-canvas);
+    font-family: var(--font-ui);
+    line-height: 1.6;
+}
+
+main:focus {
+    outline: none;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    font-family: var(--font-serif);
+    line-height: 1.15;
+}
+
+h1 {
+    max-width: 700px;
+    margin-bottom: 18px;
+    font-size: clamp(2.5rem, 7vw, 5.25rem);
+}
+
+h2 {
+    margin-bottom: 8px;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+h3 {
+    margin: 18px 0 8px;
+    font-size: 1.35rem;
+}
+
+a {
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+label {
+    font-weight: 700;
+}

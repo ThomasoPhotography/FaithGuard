@@ -1,0 +1,13 @@
+DROP TABLE policies;
+DROP TABLE role_permissions;
+DROP TABLE user_roles;
+DROP TABLE permissions;
+DROP TABLE roles;
+DROP TABLE notes;
+DROP TABLE growth_answers;
+DROP TABLE questionnaire_attempts;
+DROP TABLE lesson_completions;
+DROP TABLE room_progress;
+DROP TABLE rooms;
+DROP TABLE sessions;
+DROP TABLE users;
