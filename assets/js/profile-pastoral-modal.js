@@ -1,1 +1,0 @@
-// Profile pastoral modal placeholder
