@@ -7,6 +7,7 @@
 
 ### Changed
 - Resolve FaithGuard palette, language, policy, and verification decisions.
+- Adopt plain CSS custom properties for FaithGuard styling.
 
 ### Deprecated
 - Init: redesign + recoding with agents.

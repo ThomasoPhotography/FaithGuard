@@ -4,6 +4,8 @@ Current tree and contracts. `db/config.php` is local and ignored; `db/config.exa
 ## Stack
 PHP 8+, MySQL via PDO, repository layer (parameterised only), plain CSS, vanilla JS. No Sass/build step or external runtime dependencies. Design tokens are centralized in `assets/css/tokens.css`; component styles use `c-*` selectors.
 
+CSS structure: use `assets/css/tokens.css` for `:root` custom properties, `components.css` for shared BEM-style `c-*` component blocks and elements, and `site.css` for page composition and responsive layout. Do not introduce `.scss` files or Sass compilation.
+
 ## Implemented tree
 ```
 /.htaccess, /router.php, /404.php   clean route dispatch, static-file pass-through, custom 404, db/.git denial
