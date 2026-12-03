@@ -1,273 +1,1207 @@
---
--- Database: `ID483117_faithguard` (The name from your Combell control panel)
--- 
--- This script creates all tables and inserts initial data (quiz questions and admin user).
---
--- Host: 127.0.0.1 (Local development host reference, adjust if necessary)
--- Generation Time: Nov 28, 2025
--- Server version: MariaDB
--- PHP Version: 8.2
+-- =====================================================
+-- FaithGuard Database
+-- Complete fresh-install schema for FaithGuard
+-- MySQL 8.0.36+
+-- PHP 8.0+ application compatibility
+-- Fresh-install schema aligned to FaithGuard/db/FaithGuardRepository.php
+-- =====================================================
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-SET FOREIGN_KEY_CHECKS = 0; /* Temporarily disable FK checks for creation */
 START TRANSACTION;
+
 SET time_zone = "+00:00";
+SET NAMES utf8mb4;
 
+-- =====================================================
+-- USERS
+-- =====================================================
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Database: `ID483117_faithguard`
---
-USE `ID483117_faithguard`;
-
---
--- Table structure for table `users`
---
-DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `email` VARCHAR(255) NOT NULL,
-  `password_hash` VARCHAR(255) NOT NULL,
-  `name` VARCHAR(255) DEFAULT NULL,
-  `role` ENUM('user','admin') DEFAULT 'user',
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `email` (`email`),
-  KEY `idx_users_email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `id` INT NOT NULL AUTO_INCREMENT,
 
---
--- Dumping data for table `users`
---
--- NOTE: Password hash for 'admin@faithguard.com' is stored here.
-INSERT INTO `users` (`id`, `email`, `password_hash`, `name`, `role`, `created_at`) VALUES
-(1, 'admin@faithguard.com', '$2y$10$ymjkffZvp1ckE/ttWlml2.9fw8jrKCmefQIUft6xIUZF7463qn.sa', 'Admin', 'admin', '2025-11-26 22:42:51');
+    `email` VARCHAR(255) NOT NULL,
+    `password_hash` VARCHAR(255) NOT NULL,
 
---
--- Table structure for table `analytics`
---
-DROP TABLE IF EXISTS `analytics`;
-CREATE TABLE `analytics` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `event_type` VARCHAR(50) NOT NULL,
-  `user_id` INT(11) DEFAULT NULL,
-  `data` LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (JSON_VALID(`data`)),
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `username` VARCHAR(100) DEFAULT NULL,
 
---
--- Table structure for table `donations`
---
-DROP TABLE IF EXISTS `donations`;
-CREATE TABLE `donations` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `user_id` INT(11) NOT NULL,
-  `amount` DECIMAL(10,2) NOT NULL,
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `first_name` VARCHAR(100) DEFAULT NULL,
+    `last_name` VARCHAR(100) DEFAULT NULL,
 
---
--- Table structure for table `messages`
---
-DROP TABLE IF EXISTS `messages`;
-CREATE TABLE `messages` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `sender_id` INT(11) NOT NULL,
-  `receiver_id` INT(11) NOT NULL,
-  `content` TEXT NOT NULL,
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  KEY `sender_id` (`sender_id`),
-  KEY `idx_messages_receiver` (`receiver_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `avatar_url` VARCHAR(255) DEFAULT NULL,
+    `bio` TEXT DEFAULT NULL,
 
---
--- Table structure for table `posts`
---
-DROP TABLE IF EXISTS `posts`;
-CREATE TABLE `posts` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `user_id` INT(11) NOT NULL,
-  `content` TEXT NOT NULL,
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  KEY `idx_posts_user` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `bible_language` ENUM('en','nl') DEFAULT 'en',
+    `bible_version` VARCHAR(20) DEFAULT 'NRSVUE',
+    `bible_book` VARCHAR(50) DEFAULT NULL,
 
---
--- Table structure for table `post_replies`
---
-DROP TABLE IF EXISTS `post_replies`;
-CREATE TABLE `post_replies` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `post_id` INT(11) NOT NULL,
-  `user_id` INT(11) NOT NULL,
-  `content` TEXT NOT NULL,
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  KEY `post_id` (`post_id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `is_admin` TINYINT(1) DEFAULT 0,
+    `is_member` TINYINT(1) DEFAULT 0,
+    `is_active` TINYINT(1) DEFAULT 1,
+    `email_verified` TINYINT(1) DEFAULT 0,
 
---
--- Table structure for table `prayers`
---
-DROP TABLE IF EXISTS `prayers`;
-CREATE TABLE `prayers` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `user_id` INT(11) NOT NULL,
-  `content` TEXT NOT NULL,
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
 
---
--- Table structure for table `progress_logs`
---
-DROP TABLE IF EXISTS `progress_logs`;
-CREATE TABLE `progress_logs` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `user_id` INT(11) NOT NULL,
-  `checkin_date` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  `milestone` VARCHAR(255) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `last_login` TIMESTAMP NULL DEFAULT NULL,
 
---
--- Table structure for table `quiz_questions`
---
-DROP TABLE IF EXISTS `quiz_questions`;
-CREATE TABLE `quiz_questions` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `question` TEXT NOT NULL,
-  `options` LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (JSON_VALID(`options`)),
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    PRIMARY KEY (`id`),
 
---
--- Dumping data for table `quiz_questions`
---
-INSERT INTO `quiz_questions` (`id`, `question`, `options`) VALUES
-(1, 'How often do you pray?', '["Daily", "Weekly", "Rarely"]');
+    UNIQUE KEY `unique_email` (`email`),
+    UNIQUE KEY `unique_username` (`username`)
 
---
--- Table structure for table `quiz_results`
---
-DROP TABLE IF EXISTS `quiz_results`;
-CREATE TABLE `quiz_results` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `user_id` INT(11) NOT NULL,
-  `addiction_type` VARCHAR(50) NOT NULL,
-  `answers_json` LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (JSON_VALID(`answers_json`)),
-  `total_score` DECIMAL(10,2) NOT NULL,
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
 
---
--- Table structure for table `resources`
---
-DROP TABLE IF EXISTS `resources`;
-CREATE TABLE `resources` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `title` VARCHAR(255) NOT NULL,
-  `content` TEXT NOT NULL,
-  `tags` LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (JSON_VALID(`tags`)),
-  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP(),
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- =====================================================
+-- ROLES
+-- =====================================================
 
---
--- Dumping data for table `resources`
---
-INSERT INTO `resources` (`id`, `title`, `content`, `tags`, `created_at`) VALUES
-(1, 'Daily Prayer', 'Sample content', '["prayer"]', '2025-11-26 22:42:51');
-
---
--- Table structure for table `resource_tags`
---
-DROP TABLE IF EXISTS `resource_tags`;
-CREATE TABLE `resource_tags` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `resource_id` INT(11) NOT NULL,
-  `tag` VARCHAR(50) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `resource_id` (`resource_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Table structure for table `roles`
---
-DROP TABLE IF EXISTS `roles`;
 CREATE TABLE `roles` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `name` VARCHAR(50) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `name` (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `id` INT NOT NULL AUTO_INCREMENT,
 
---
--- Table structure for table `sessions`
---
-DROP TABLE IF EXISTS `sessions`;
+    `name` VARCHAR(50) NOT NULL,
+    `description` TEXT DEFAULT NULL,
+
+    `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (`id`),
+
+    UNIQUE KEY `unique_role_name` (`name`)
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `roles`
+(`name`, `description`)
+VALUES
+('admin', 'Administrator role'),
+('user', 'Standard user role');
+
+-- =====================================================
+-- USER PREFERENCES
+-- =====================================================
+
+CREATE TABLE `user_preferences` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+
+    `user_id` INT NOT NULL,
+
+    `bible_language`
+        ENUM('en','nl')
+        DEFAULT 'en',
+
+    `bible_version`
+        VARCHAR(20)
+        DEFAULT 'NRSVUE',
+
+    `bible_book`
+        VARCHAR(50)
+        DEFAULT 'Matthew',
+
+    `theme`
+        ENUM('light','dark')
+        DEFAULT 'light',
+
+    `notifications_enabled`
+        TINYINT(1)
+        DEFAULT 1,
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+    `updated_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+    UNIQUE KEY `unique_user_preferences`
+        (`user_id`),
+
+    CONSTRAINT `fk_preferences_user`
+        FOREIGN KEY (`user_id`)
+        REFERENCES `users` (`id`)
+        ON DELETE CASCADE
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- USER PROGRESS
+-- =====================================================
+
+CREATE TABLE `user_progress` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+
+    `user_id` INT NOT NULL,
+
+    `streak_days`
+        INT DEFAULT 0,
+
+    `longest_streak`
+        INT DEFAULT 0,
+
+    `total_checkins`
+        INT DEFAULT 0,
+
+    `last_checkin`
+        DATE DEFAULT NULL,
+
+    `sobriety_date`
+        DATE DEFAULT NULL,
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+    `updated_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+    UNIQUE KEY `unique_user_progress`
+        (`user_id`),
+
+    CONSTRAINT `fk_progress_user`
+        FOREIGN KEY (`user_id`)
+        REFERENCES `users` (`id`)
+        ON DELETE CASCADE
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- SESSIONS
+-- =====================================================
+
 CREATE TABLE `sessions` (
-  `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `user_id` INT(11) NOT NULL,
-  `token` VARCHAR(255) NOT NULL,
-  `expires_at` DATETIME NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `token` (`token`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+    `id` VARCHAR(128) NOT NULL,
 
---
--- Constraints for dumped tables (Foreign Keys)
---
-ALTER TABLE `analytics`
-  ADD CONSTRAINT `analytics_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+    `user_id` INT NOT NULL,
 
-ALTER TABLE `donations`
-  ADD CONSTRAINT `donations_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+    `expires_at`
+        TIMESTAMP NOT NULL,
 
-ALTER TABLE `messages`
-  ADD CONSTRAINT `messages_ibfk_1` FOREIGN KEY (`sender_id`) REFERENCES `users` (`id`),
-  ADD CONSTRAINT `messages_ibfk_2` FOREIGN KEY (`receiver_id`) REFERENCES `users` (`id`);
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 
-ALTER TABLE `posts`
-  ADD CONSTRAINT `posts_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
 
-ALTER TABLE `post_replies`
-  ADD CONSTRAINT `post_replies_ibfk_1` FOREIGN KEY (`post_id`) REFERENCES `posts` (`id`),
-  ADD CONSTRAINT `post_replies_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+    PRIMARY KEY (`id`),
 
-ALTER TABLE `prayers`
-  ADD CONSTRAINT `prayers_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+    INDEX `idx_session_user`
+        (`user_id`),
 
-ALTER TABLE `progress_logs`
-  ADD CONSTRAINT `progress_logs_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+    INDEX `idx_session_expiry`
+        (`expires_at`),
 
-ALTER TABLE `quiz_results`
-  ADD CONSTRAINT `quiz_results_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
 
-ALTER TABLE `resource_tags`
-  ADD CONSTRAINT `resource_tags_ibfk_1` FOREIGN KEY (`resource_id`) REFERENCES `resources` (`id`);
+    CONSTRAINT `fk_sessions_user`
+        FOREIGN KEY (`user_id`)
+        REFERENCES `users` (`id`)
+        ON DELETE CASCADE
 
-ALTER TABLE `sessions`
-  ADD CONSTRAINT `sessions_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
 
-SET FOREIGN_KEY_CHECKS = 1; /* Re-enable FK checks */
+-- =====================================================
+-- CSRF TOKENS
+-- =====================================================
+
+CREATE TABLE `csrf_tokens` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+
+    `user_id` INT DEFAULT NULL,
+
+    `token`
+        VARCHAR(255)
+        NOT NULL,
+
+    `expires_at`
+        TIMESTAMP NOT NULL,
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+    UNIQUE KEY `unique_csrf_token`
+        (`token`),
+
+    INDEX `idx_csrf_user`
+        (`user_id`),
+
+    INDEX `idx_csrf_expiry`
+        (`expires_at`),
+
+
+    CONSTRAINT `fk_csrf_user`
+        FOREIGN KEY (`user_id`)
+        REFERENCES `users` (`id`)
+        ON DELETE CASCADE
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- BIBLE BOOKS
+-- =====================================================
+
+CREATE TABLE `bible_books` (
+
+    `id` INT NOT NULL AUTO_INCREMENT,
+
+    -- API identifier (e.g. "GEN", "MAT")
+    `book_id`
+        VARCHAR(50)
+        NOT NULL,
+
+    `name`
+        VARCHAR(100)
+        NOT NULL,
+
+    `abbreviation`
+        VARCHAR(20)
+        DEFAULT NULL,
+
+    `testament`
+        ENUM('old','new')
+        DEFAULT NULL,
+
+    `language`
+        VARCHAR(10)
+        NOT NULL,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    UNIQUE KEY `unique_book_language`
+        (`book_id`, `language`),
+
+
+    INDEX `idx_book_language`
+        (`language`)
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- BIBLE CHAPTERS
+-- =====================================================
+
+CREATE TABLE `bible_chapters` (
+
+    `id` INT NOT NULL AUTO_INCREMENT,
+
+
+    -- API chapter identifier
+    -- Example: "MAT.1"
+    `chapter_id`
+        VARCHAR(50)
+        NOT NULL,
+
+
+    `book_id`
+        VARCHAR(50)
+        NOT NULL,
+
+
+    `chapter_number`
+        INT
+        NOT NULL,
+
+
+    `language`
+        VARCHAR(10)
+        NOT NULL,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    UNIQUE KEY `unique_chapter_language`
+        (`chapter_id`, `language`),
+
+
+    INDEX `idx_chapter_book`
+        (`book_id`),
+
+    INDEX `idx_chapter_language`
+        (`language`)
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- BIBLE VERSES
+-- =====================================================
+
+CREATE TABLE `bible_verses` (
+
+    `id` INT NOT NULL AUTO_INCREMENT,
+
+
+    -- API verse identifier
+    `verse_id`
+        VARCHAR(100)
+        NOT NULL,
+
+
+    -- Bible API chapter identifier
+    `chapter_id`
+        VARCHAR(50)
+        NOT NULL,
+`verse_number`
+        INT
+        NOT NULL,
+
+
+    `content`
+        TEXT
+        NOT NULL,
+
+
+    `language`
+        VARCHAR(10)
+        NOT NULL,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    `fetched_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    UNIQUE KEY `unique_verse_language` (`verse_id`, `language`),
+
+
+    INDEX `idx_verse_chapter`
+        (`chapter_id`),
+
+    INDEX `idx_verse_language`
+        (`language`)
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- SCRIPTURE CACHE
+-- =====================================================
+
+CREATE TABLE `scripture_cache` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `reference`
+        VARCHAR(100)
+        NOT NULL,
+
+
+    `version`
+        VARCHAR(50)
+        NOT NULL,
+
+
+    `content`
+        TEXT
+        NOT NULL,
+
+
+    `fetched_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    UNIQUE KEY `unique_reference_version`
+        (
+            `reference`,
+            `version`
+        )
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+
+-- =====================================================
+-- CHECK-INS
+-- Required by FaithGuardRepository::createCheckin()
+-- =====================================================
+
+CREATE TABLE `checkins` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `user_id` INT NOT NULL,
+    `checkin_date` DATE NOT NULL,
+    `mood_rating` TINYINT UNSIGNED DEFAULT NULL,
+    `notes` TEXT DEFAULT NULL,
+    `triggers` TEXT DEFAULT NULL,
+    `victories` TEXT DEFAULT NULL,
+    `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `unique_user_checkin_date` (`user_id`, `checkin_date`),
+    KEY `idx_checkins_date` (`checkin_date`),
+    CONSTRAINT `fk_checkins_user`
+        FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- POSTS
+-- =====================================================
+
+CREATE TABLE `posts` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `user_id`
+        INT NOT NULL,
+
+
+    `title`
+        VARCHAR(255)
+        DEFAULT NULL,
+
+
+    `content`
+        TEXT
+        NOT NULL,
+
+
+    `is_anonymous`
+        TINYINT(1)
+        DEFAULT 0,
+
+
+    `is_pinned`
+        TINYINT(1)
+        DEFAULT 0,
+
+
+    `like_count`
+        INT
+        DEFAULT 0,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    `updated_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    INDEX `idx_posts_user`
+        (`user_id`),
+
+
+    INDEX `idx_posts_created`
+        (`created_at`),
+
+
+    INDEX `idx_posts_pinned`
+        (`is_pinned`),
+
+
+    CONSTRAINT `fk_posts_user`
+
+        FOREIGN KEY (`user_id`)
+
+        REFERENCES `users` (`id`)
+
+        ON DELETE CASCADE
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- COMMENTS
+-- =====================================================
+
+CREATE TABLE `comments` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `post_id`
+        INT NOT NULL,
+
+
+    `user_id`
+        INT NOT NULL,
+
+
+    `content`
+        TEXT
+        NOT NULL,
+
+
+    `is_anonymous`
+        TINYINT(1)
+        DEFAULT 0,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    INDEX `idx_comments_post`
+        (`post_id`),
+
+
+    INDEX `idx_comments_user`
+        (`user_id`),
+
+
+    INDEX `idx_comments_created`
+        (`created_at`),
+
+
+    CONSTRAINT `fk_comments_post`
+
+        FOREIGN KEY (`post_id`)
+
+        REFERENCES `posts` (`id`)
+
+        ON DELETE CASCADE,
+
+
+    CONSTRAINT `fk_comments_user`
+
+        FOREIGN KEY (`user_id`)
+
+        REFERENCES `users` (`id`)
+
+        ON DELETE CASCADE
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- PRAYER REQUESTS
+-- =====================================================
+
+CREATE TABLE `prayer_requests` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `user_id`
+        INT NOT NULL,
+
+
+    `title`
+        VARCHAR(255)
+        DEFAULT NULL,
+
+
+    `content`
+        TEXT
+        NOT NULL,
+
+
+    `is_anonymous`
+        TINYINT(1)
+        DEFAULT 0,
+
+
+    `is_answered`
+        TINYINT(1)
+        DEFAULT 0,
+
+
+    `prayer_count`
+        INT
+        DEFAULT 0,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    `updated_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    INDEX `idx_prayers_user`
+        (`user_id`),
+
+
+    INDEX `idx_prayers_answered`
+        (`is_answered`),
+
+
+    CONSTRAINT `fk_prayers_user`
+
+        FOREIGN KEY (`user_id`)
+
+        REFERENCES `users` (`id`)
+
+        ON DELETE CASCADE
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- TESTIMONIALS
+-- =====================================================
+
+CREATE TABLE `testimonials` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `user_id`
+        INT NOT NULL,
+
+
+    `content`
+        TEXT
+        NOT NULL,
+
+
+    `is_approved`
+        TINYINT(1)
+        DEFAULT 0,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    `updated_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    INDEX `idx_testimonials_user`
+        (`user_id`),
+
+
+    INDEX `idx_testimonials_approved`
+        (`is_approved`),
+
+
+    CONSTRAINT `fk_testimonials_user`
+
+        FOREIGN KEY (`user_id`)
+
+        REFERENCES `users` (`id`)
+
+        ON DELETE CASCADE
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- RESOURCES
+-- =====================================================
+
+CREATE TABLE `resources` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    -- Friendly URL identifier
+    -- Required by getResourceBySlug()
+    `slug`
+        VARCHAR(255)
+        NOT NULL,
+
+
+    `title`
+        VARCHAR(255)
+        NOT NULL,
+
+
+    `description`
+        TEXT
+        DEFAULT NULL,
+
+
+    `content`
+        LONGTEXT
+        DEFAULT NULL,
+
+
+    `type`
+        ENUM(
+            'article',
+            'video',
+            'audio',
+            'guide',
+            'prayer'
+        )
+        NOT NULL,
+
+
+    `category`
+        VARCHAR(100)
+        DEFAULT NULL,
+
+
+    `author`
+        VARCHAR(100)
+        DEFAULT NULL,
+
+
+    `url`
+        VARCHAR(500)
+        DEFAULT NULL,
+
+
+    `thumbnail_url`
+        VARCHAR(255)
+        DEFAULT NULL,
+
+
+    `is_featured`
+        TINYINT(1)
+        DEFAULT 0,
+
+
+    `view_count`
+        INT
+        DEFAULT 0,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    `updated_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    UNIQUE KEY `unique_resource_slug`
+        (`slug`),
+
+
+    INDEX `idx_resource_type`
+        (`type`),
+
+
+    INDEX `idx_resource_category`
+        (`category`),
+
+
+    INDEX `idx_resource_featured`
+        (`is_featured`),
+
+
+    INDEX `idx_resource_views`
+        (`view_count`),
+
+
+    INDEX `idx_resource_created`
+        (`created_at`)
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================
+-- DEFAULT RESOURCES
+-- =====================================================
+
+INSERT INTO `resources`
+(
+    `slug`,
+    `title`,
+    `description`,
+    `type`,
+    `category`,
+    `author`
+)
+
+VALUES
+
+(
+    'understanding-digital-addiction',
+    'Understanding Digital Addiction',
+    'A comprehensive guide to understanding how digital addiction affects spiritual life.',
+    'article',
+    'education',
+    'FaithGuard Team'
+),
+
+(
+    'daily-prayer-for-strength',
+    'Daily Prayer for Strength',
+    'A morning prayer for strength, discipline, and protection.',
+    'prayer',
+    'spiritual',
+    'FaithGuard Team'
+),
+
+(
+    'breaking-free-video-series',
+    'Breaking Free: Video Series',
+    'A video series about overcoming addiction through faith.',
+    'video',
+    'recovery',
+    'FaithGuard Team'
+),
+
+(
+    'scripture-meditation-guide',
+    'Scripture Meditation Guide',
+    'A guide for meditating on God’s Word during recovery.',
+    'guide',
+    'spiritual',
+    'FaithGuard Team'
+),
+
+(
+    'armor-of-god',
+    'The Armor of God',
+    'Understanding and applying Ephesians 6 in daily life.',
+    'article',
+    'spiritual',
+    'FaithGuard Team'
+);
+
+-- =====================================================
+-- POLICY CMS
+-- =====================================================
+
+CREATE TABLE `policy` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `slug`
+        VARCHAR(100)
+        NOT NULL,
+
+
+    `content_title`
+        VARCHAR(255)
+        DEFAULT NULL,
+
+
+    `content_text`
+        LONGTEXT
+        DEFAULT NULL,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    `updated_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    UNIQUE KEY `unique_policy_slug`
+        (`slug`)
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+
+
+INSERT INTO `policy`
+(
+    `slug`,
+    `content_title`,
+    `content_text`
+)
+
+VALUES
+
+(
+    'terms',
+    'Terms of Service',
+    'To be completed.'
+),
+
+(
+    'privacy',
+    'Privacy Policy',
+    'To be completed.'
+),
+
+(
+    'cookie',
+    'Cookie Policy',
+    'To be completed.'
+);
+
+-- =====================================================
+-- QUIZ QUESTIONS
+-- =====================================================
+
+CREATE TABLE `quiz_questions` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `question`
+        TEXT
+        NOT NULL,
+
+
+    -- Addiction area/category
+    -- Example:
+    -- pornography
+    -- alcohol
+    -- drugs
+    -- gaming
+    -- social_media
+    `category`
+        VARCHAR(100)
+        DEFAULT NULL,
+
+
+    -- Display order
+    `order_num`
+        INT
+        DEFAULT 0,
+
+
+    `is_active`
+        TINYINT(1)
+        DEFAULT 1,
+
+
+    `created_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    INDEX `idx_question_category`
+        (`category`),
+
+
+    INDEX `idx_question_active_order`
+        (`is_active`, `order_num`)
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+
+
+-- =====================================================
+-- QUIZ ANSWERS
+-- =====================================================
+
+CREATE TABLE `quiz_answers` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `question_id`
+        INT NOT NULL,
+
+
+    `answer_text`
+        TEXT
+        NOT NULL,
+
+
+    -- Likert scoring value
+    -- Example:
+    -- Never = 0
+    -- Rarely = 1
+    -- Sometimes = 2
+    -- Often = 3
+    -- Always = 4
+    `score_value`
+        INT
+        DEFAULT 0,
+
+
+    `order_num`
+        INT
+        DEFAULT 0,
+
+
+    PRIMARY KEY (`id`),
+
+
+    INDEX `idx_answer_question`
+        (`question_id`),
+
+
+    CONSTRAINT `fk_answers_question`
+
+        FOREIGN KEY (`question_id`)
+
+        REFERENCES `quiz_questions` (`id`)
+
+        ON DELETE CASCADE
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+
+
+-- =====================================================
+-- QUIZ RESULTS
+-- =====================================================
+
+CREATE TABLE `quiz_results` (
+
+    `id`
+        INT NOT NULL AUTO_INCREMENT,
+
+
+    `user_id`
+        INT NOT NULL,
+
+
+    `total_score`
+        INT NOT NULL,
+
+
+    -- Stores category breakdown:
+    -- {
+    --   "pornography": 72,
+    --   "alcohol": 25
+    -- }
+    `category_scores`
+        JSON
+        DEFAULT NULL,
+
+
+    `recommendations`
+        TEXT
+        DEFAULT NULL,
+
+
+    `taken_at`
+        TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+
+
+    PRIMARY KEY (`id`),
+
+
+    INDEX `idx_quiz_user`
+        (`user_id`),
+
+
+    INDEX `idx_quiz_taken`
+        (`taken_at`),
+
+
+    CONSTRAINT `fk_quiz_results_user`
+
+        FOREIGN KEY (`user_id`)
+
+        REFERENCES `users` (`id`)
+
+        ON DELETE CASCADE
+
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+-- Composite Bible relationships
+-- The parent keys include language, so child rows cannot
+-- reference a book/chapter in a different language.
+-- --------------------------------------------------------
+
+ALTER TABLE `bible_chapters`
+    ADD KEY `idx_bible_chapters_book_language` (`book_id`, `language`),
+    ADD CONSTRAINT `fk_bible_chapters_book_language`
+        FOREIGN KEY (`book_id`, `language`)
+        REFERENCES `bible_books` (`book_id`, `language`)
+        ON DELETE CASCADE;
+
+ALTER TABLE `bible_verses`
+    ADD KEY `idx_bible_verses_chapter_language` (`chapter_id`, `language`),
+    ADD CONSTRAINT `fk_bible_verses_chapter_language`
+        FOREIGN KEY (`chapter_id`, `language`)
+        REFERENCES `bible_chapters` (`chapter_id`, `language`)
+        ON DELETE CASCADE;
+
 COMMIT;
+
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

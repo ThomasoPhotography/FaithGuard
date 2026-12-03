@@ -1,32 +1,60 @@
 <?php
-class Database {
-    private static function getConnection() {
-        // NOTE: Credentials provided by user. Ensure the password is correct.
-        $user = 'ID483117_faithguard';
-        $pass = 'LowLeague13_'; 
-        $host = 'ID483117_faithguard.db.webhosting.be';
-        $db_name = 'ID483117_faithguard';
-        
-        $dsn = "mysql:host=$host;dbname=$db_name;charset=utf8mb4";
-        
-        $options = [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_EMULATE_PREPARES => false,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ];
-        
-        try {
-            // CRITICAL: The execution chain will crash here if the password/host is wrong.
-            $db = new PDO($dsn, $user, $pass, $options);
-            return $db;
-        } catch (PDOException $e) {
-            // When fetched by JS, this text will be the only thing returned to the browser.
-            // This is the error message we need to see.
-            die("DATABASE_CONNECTION_FAILED: " . $e->getMessage()); 
+require_once __DIR__ . '/config.php';
+class Database
+{
+    const BIBLE_API_KEY      = 'jhCTF0KSddJvqBAb-na7pQ'; // Example key, replace with actual key if needed
+    const BIBLE_API_BASE_URL = 'https://api.scripture.api.bible/v1';
+    public static function getConnection()
+    {
+        $host    = defined('DB_HOST') ? DB_HOST : 'localhost';
+        $dbName  = defined('DB_NAME') ? DB_NAME : '';
+        $user    = defined('DB_USER') ? DB_USER : '';
+        $pass    = defined('DB_PASS') ? DB_PASS : '';
+        $charset = defined('DB_CHARSET') ? DB_CHARSET : 'utf8mb4';
+        $port    = defined('DB_PORT') ? DB_PORT : '3306';
+
+        $hosts = [];
+        if ($host !== '') {
+            $hosts[] = $host;
         }
+        if ($host !== 'localhost' && $host !== '127.0.0.1') {
+            $hosts[] = 'localhost';
+            $hosts[] = '127.0.0.1';
+        }
+
+        $hostCandidates = [];
+        if ($host !== '') {
+            $hostCandidates[] = $host;
+        }
+        if ($host !== 'localhost' && $host !== '127.0.0.1') {
+            $hostCandidates[] = 'localhost';
+            $hostCandidates[] = '127.0.0.1';
+        }
+        $hostCandidates[] = 'com-linweb938.srv.combell-ops.net';
+        $hostCandidates[] = 'ID483117_faithguard.db.webhosting.be';
+        $hostCandidates   = array_values(array_unique($hostCandidates));
+
+        $lastError = null;
+        foreach ($hostCandidates as $candidateHost) {
+            try {
+                $dsn     = 'mysql:host=' . $candidateHost . ';port=' . $port . ';dbname=' . $dbName . ';charset=' . $charset;
+                $options = [
+                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES   => false,
+                    PDO::ATTR_TIMEOUT            => 5,
+                ];
+                return new PDO($dsn, $user, $pass, $options);
+            } catch (PDOException $e) {
+                $lastError = $e;
+            }
+        }
+
+        error_log('Database connection failed: ' . $lastError->getMessage());
+        throw new Exception('Database connection failed');
     }
-    
-    public static function getRows($sql, $params = [], $type = null) {
+    public static function getRows($sql, $params = [], $type = null)
+    {
         try {
             $conn = self::getConnection();
             $stmt = $conn->prepare($sql);
@@ -38,13 +66,14 @@ class Database {
             }
             $conn = null;
             return $rows;
-        } catch (PDOException $e) {
+        } catch (Throwable $e) {
             error_log("Query error in getRows: " . $e->getMessage() . " SQL: " . $sql);
             return [];
         }
     }
-    
-    public static function getSingleRow($sql, $params = [], $type = null) {
+
+    public static function getSingleRow($sql, $params = [], $type = null)
+    {
         try {
             $conn = self::getConnection();
             $stmt = $conn->prepare($sql);
@@ -57,20 +86,21 @@ class Database {
             }
             $conn = null;
             return $row;
-        } catch (PDOException $e) {
+        } catch (Throwable $e) {
             error_log("Query error in getSingleRow: " . $e->getMessage() . " SQL: " . $sql);
             return false;
         }
     }
-    
-    public static function execute($sql, $params = []) {
+
+    public static function execute($sql, $params = [])
+    {
         try {
             $conn = self::getConnection();
             $stmt = $conn->prepare($sql);
             $stmt->execute($params);
             $aantalRijen = $stmt->rowCount();
             return $aantalRijen;
-        } catch (PDOException $e) {
+        } catch (Throwable $e) {
             error_log("Query error in execute: " . $e->getMessage() . " SQL: " . $sql);
             return 0;
         }
