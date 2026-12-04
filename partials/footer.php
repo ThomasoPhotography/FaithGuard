@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . '/../src/Auth/bootstrap.php'; ?>
+<?php require_once __DIR__ . '/../api/init.php'; ?>
 <?php
 $faithguardConfig = \FaithGuard\Auth\Csrf::configuration();
 $consentConfig = isset($faithguardConfig['consent']) && is_array($faithguardConfig['consent'])
@@ -36,6 +36,7 @@ $consentSecure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cooki
     <p class="c-footer__copyright">&copy; <?= date('Y') ?> FaithGuard</p>
 </footer>
 
+<?php if (!\FaithGuard\Auth\Visitor::isAutomated()): ?>
 <aside
     class="c-consent-banner"
     data-consent-banner
@@ -60,7 +61,7 @@ $consentSecure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cooki
     <div class="c-modal__surface">
         <button class="c-modal__close" type="button" data-close-modal aria-label="Close sign-in dialog">&times;</button>
         <h2 id="login-title">Sign in</h2>
-        <form method="post" action="/auth.php?route=login" data-auth-form="login">
+        <form method="post" action="/auth?route=login" data-auth-form="login">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
             <label for="login-email">Email</label>
             <input id="login-email" name="email" type="email" maxlength="254" required autocomplete="email">
@@ -81,6 +82,8 @@ $consentSecure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cooki
         </div>
     </div>
 </dialog>
+<?php endif; ?>
 
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 </body>
 </html>

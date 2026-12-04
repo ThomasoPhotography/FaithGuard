@@ -2,7 +2,8 @@
 $isSignedIn = isset($_SESSION['user_id'])
     && isset($faithguardSessionValidated)
     && $faithguardSessionValidated === true;
-$csrfToken = isset($_SESSION['csrf_token']) && is_string($_SESSION['csrf_token'])
+$csrfToken = !\FaithGuard\Auth\Visitor::isAutomated()
+    && isset($_SESSION['csrf_token']) && is_string($_SESSION['csrf_token'])
     ? $_SESSION['csrf_token']
     : '';
 ?>
@@ -22,11 +23,15 @@ $csrfToken = isset($_SESSION['csrf_token']) && is_string($_SESSION['csrf_token']
                 <li><a href="/rooms">Rooms</a></li>
                 <li><a href="/resources.php">Resources</a></li>
                 <li><a href="/quiz.php">Quiz</a></li>
+                <?php if (isset($faithguardIsAdmin) && $faithguardIsAdmin === true): ?>
+                    <li><a href="/admin/policies">Policy editor</a></li>
+                <?php endif; ?>
             </ul>
+            <?php if (!\FaithGuard\Auth\Visitor::isAutomated()): ?>
             <div class="c-account-actions">
                 <?php if ($isSignedIn): ?>
                     <a class="c-button c-button--secondary" href="/account/data">Your private data</a>
-                    <form method="post" action="/auth.php?route=logout">
+                    <form method="post" action="/auth?route=logout">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
                         <button class="c-button c-button--secondary" type="submit">Sign out</button>
                     </form>
@@ -35,6 +40,7 @@ $csrfToken = isset($_SESSION['csrf_token']) && is_string($_SESSION['csrf_token']
                     <button class="c-button c-button--primary" type="button" data-open-modal="register-modal">Create account</button>
                 <?php endif; ?>
             </div>
+            <?php endif; ?>
         </div>
     </nav>
 </header>

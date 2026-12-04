@@ -3,7 +3,7 @@
 use FaithGuard\Auth\AuthController;
 use FaithGuard\Auth\Csrf;
 
-require_once __DIR__ . '/src/Auth/bootstrap.php';
+require_once __DIR__ . '/api/init.php';
 
 Csrf::applyTransportSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow');

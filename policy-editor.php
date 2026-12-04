@@ -5,9 +5,9 @@ use FaithGuard\Database\ConnectionFactory;
 use FaithGuard\Repository\PermissionRepository;
 use FaithGuard\Repository\PolicyRepository;
 
-require_once __DIR__ . '/src/Auth/bootstrap.php';
-require_once __DIR__ . '/src/Repository/PermissionRepository.php';
-require_once __DIR__ . '/src/Repository/PolicyRepository.php';
+require_once __DIR__ . '/api/init.php';
+require_once __DIR__ . '/api/Repository/PermissionRepository.php';
+require_once __DIR__ . '/api/Repository/PolicyRepository.php';
 
 Csrf::startSession();
 $userId = null;
@@ -41,10 +41,10 @@ try {
 
 if ($policyStoreUnavailable) {
     http_response_code(503);
-} elseif ($userId === null) {
-    http_response_code(401);
-} elseif (!$canPublish) {
-    http_response_code(403);
+} elseif ($userId === null || !$canPublish) {
+    http_response_code(404);
+    require __DIR__ . '/404.php';
+    exit;
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!Csrf::verify(isset($_POST['csrf_token']) ? $_POST['csrf_token'] : null)) {
         $publishStatus = 403;
@@ -104,6 +104,7 @@ if ($userId !== null && $canPublish && !$policyStoreUnavailable) {
 $pageTitle = 'Policy editor | FaithGuard';
 $pageDescription = 'FaithGuard policy publishing access.';
 $canonicalPath = '/admin/policies';
+$faithguardIsAdmin = $canPublish;
 $breadcrumbs = [
     ['label' => 'Home', 'href' => '/'],
     ['label' => 'Policy editor', 'href' => '/admin/policies'],

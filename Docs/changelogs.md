@@ -10,6 +10,12 @@
 - Adopt plain CSS custom properties for FaithGuard styling.
 - Restructured decisions and open tasks.
 - Restructurement of agents, skills & memory.
+- Move source tree under api directory.
+- Rename API initializer and self-host Bootstrap.
+- Route formation rooms by database slugs.
+- Load resource listings and details from MySQL.
+- Hide routes and classify automated visitors.
+- Refactor API, routes, resources, and visitor access.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
@@ -19,7 +25,7 @@
 - Old files from v0.1.4-alpha in v0.1.4-beta.
 
 ### Fixed
-- N/A
+- Track self-hosted Bootstrap assets.
 
 ### Security
 - Harden member data and policy publishing controls.
@@ -154,7 +160,7 @@
 - Rename user retrieval methods for consistency and clarity.
 - No full name needed to register, will be automatic in update.
 - ID's.
-- Update file includes to use DOCUMENT_ROOT for consistent path resolution across multiple files.
+- Update file includes to use deterministic directory-relative paths across multiple files.
 - Implement CSRF token system with biblical character encoding
 - Added a new helper class `CsrfTokenGenerator` for generating CSRF tokens that include a biblical character reference.
 - Enhanced `FaithGuardRepository` with methods for creating, validating, consuming, and managing CSRF tokens in the database.
@@ -601,7 +607,7 @@
 - SCSS file `style.scss` and CSS compiled from SCSS renamed to `main.scss`.
 - Renamed the Javascript file from `resources.js` to `messaging.js`.
 - Renamed folder `img` to `uploads`.
-- Renamed folder `src` to `api`.
+- Renamed the implementation folder to `api`.
 - Renamed file on path `/database` from `database.php` to `Database.php`.
 
 ### Deprecated

@@ -1,23 +1,43 @@
 <?php
 
-require_once __DIR__ . '/../src/Auth/bootstrap.php';
-require_once __DIR__ . '/../src/Seo/SiteUrls.php';
+require_once __DIR__ . '/../api/init.php';
+require_once __DIR__ . '/../api/Seo/SiteUrls.php';
 
 use FaithGuard\Auth\Csrf;
 use FaithGuard\Seo\SiteUrls;
 
-Csrf::startSession();
-if (
-    (!isset($faithguardSessionValidated) || $faithguardSessionValidated !== true)
-    && (!isset($faithguardSessionValidationUnavailable) || $faithguardSessionValidationUnavailable !== true)
-) {
-    try {
-        faithguard_authenticated_user_id();
-        $faithguardSessionValidated = true;
-    } catch (PDOException $exception) {
-        error_log('FaithGuard could not validate the current session because the database is unavailable.');
-        $faithguardSessionValidationUnavailable = true;
-        http_response_code(503);
+$faithguardAutomatedVisitor = \FaithGuard\Auth\Visitor::isAutomated();
+$faithguardCurrentUserId = null;
+$faithguardIsAdmin = isset($faithguardIsAdmin) && $faithguardIsAdmin === true;
+if (!$faithguardAutomatedVisitor) {
+    Csrf::startSession();
+    if (
+        (!isset($faithguardSessionValidated) || $faithguardSessionValidated !== true)
+        && (!isset($faithguardSessionValidationUnavailable) || $faithguardSessionValidationUnavailable !== true)
+    ) {
+        try {
+            $faithguardCurrentUserId = faithguard_authenticated_user_id();
+            $faithguardSessionValidated = true;
+        } catch (PDOException $exception) {
+            error_log('FaithGuard could not validate the current session because the database is unavailable.');
+            $faithguardSessionValidationUnavailable = true;
+            http_response_code(503);
+        }
+    } elseif (isset($_SESSION['user_id']) && is_numeric($_SESSION['user_id'])) {
+        $faithguardCurrentUserId = (int) $_SESSION['user_id'];
+    }
+
+    if (!$faithguardIsAdmin && $faithguardCurrentUserId !== null) {
+        try {
+            require_once __DIR__ . '/../api/Repository/PermissionRepository.php';
+            $permissions = new \FaithGuard\Repository\PermissionRepository(
+                \FaithGuard\Database\ConnectionFactory::fromConfig(Csrf::configuration())
+            );
+            $faithguardIsAdmin = $permissions->hasPermission($faithguardCurrentUserId, 'policy.publish');
+        } catch (PDOException $exception) {
+            error_log('FaithGuard could not validate administrative navigation access.');
+            $faithguardIsAdmin = false;
+        }
     }
 }
 
@@ -30,14 +50,14 @@ $canonicalPath = isset($canonicalPath) && is_string($canonicalPath) ? $canonical
 $publicPaths = [
     '/',
     '/rooms',
-    '/rooms/01',
-    '/rooms/02',
-    '/rooms/03',
-    '/rooms/04',
-    '/rooms/05',
-    '/rooms/06',
-    '/rooms/07',
-    '/rooms/08',
+    '/rooms/sacred-scripture',
+    '/rooms/the-sacraments',
+    '/rooms/prayer-and-devotion',
+    '/rooms/church-teaching',
+    '/rooms/the-saints',
+    '/rooms/liturgy-and-seasons',
+    '/rooms/moral-life',
+    '/rooms/community-and-mission',
     '/resources',
     '/legal/privacy',
     '/legal/cookies',
@@ -62,13 +82,16 @@ if (!$pageIndexable && !headers_sent()) {
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <meta name="description" content="<?= htmlspecialchars($pageDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+    <?php if (!$faithguardAutomatedVisitor): ?>
     <meta name="csrf-token" content="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+    <?php endif; ?>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FaithGuard">
     <meta property="og:title" content="<?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <meta property="og:description" content="<?= htmlspecialchars($pageDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <link rel="icon" href="/assets/uploads/favicon.ico">
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/site.css">

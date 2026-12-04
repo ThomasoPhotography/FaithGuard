@@ -3,8 +3,8 @@
 use FaithGuard\Auth\Csrf;
 use FaithGuard\Seo\SiteUrls;
 
-require_once __DIR__ . '/src/Auth/Csrf.php';
-require_once __DIR__ . '/src/Seo/SiteUrls.php';
+require_once __DIR__ . '/api/Auth/Csrf.php';
+require_once __DIR__ . '/api/Seo/SiteUrls.php';
 
 $configuration = Csrf::configuration();
 Csrf::applyTransportSecurityHeaders($configuration);
@@ -16,14 +16,4 @@ if (!Csrf::indexingEnabled($configuration)) {
     exit;
 }
 
-echo "Disallow: /auth\n";
-echo "Disallow: /auth.php\n";
-echo "Disallow: /quiz\n";
-echo "Disallow: /admin\n";
-echo "Disallow: /account\n";
-echo "Disallow: /dashboard\n";
-echo "Disallow: /notebook\n";
-echo "Disallow: /settings\n";
-echo "Disallow: /login\n";
-echo "Disallow: /register\n";
 echo 'Sitemap: ' . SiteUrls::absolute($configuration, '/sitemap.xml') . "\n";
