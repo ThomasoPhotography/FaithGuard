@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../api/Auth/bootstrap.php';
+require_once __DIR__ . '/../api/init.php';
 require_once __DIR__ . '/../api/Seo/SiteUrls.php';
 
 use FaithGuard\Auth\Csrf;
@@ -69,6 +69,7 @@ if (!$pageIndexable && !headers_sent()) {
     <meta property="og:description" content="<?= htmlspecialchars($pageDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <link rel="icon" href="/assets/uploads/favicon.ico">
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <link rel="stylesheet" href="/assets/css/site.css">

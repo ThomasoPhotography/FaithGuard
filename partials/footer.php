@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . '/../api/Auth/bootstrap.php'; ?>
+<?php require_once __DIR__ . '/../api/init.php'; ?>
 <?php
 $faithguardConfig = \FaithGuard\Auth\Csrf::configuration();
 $consentConfig = isset($faithguardConfig['consent']) && is_array($faithguardConfig['consent'])
@@ -82,5 +82,6 @@ $consentSecure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cooki
     </div>
 </dialog>
 
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ use FaithGuard\Database\ConnectionFactory;
 use FaithGuard\Repository\PermissionRepository;
 use FaithGuard\Repository\PolicyRepository;
 
-require_once __DIR__ . '/api/Auth/bootstrap.php';
+require_once __DIR__ . '/api/init.php';
 require_once __DIR__ . '/api/Repository/PermissionRepository.php';
 require_once __DIR__ . '/api/Repository/PolicyRepository.php';
 

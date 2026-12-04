@@ -32,13 +32,14 @@ Read me first. Keep short. Tick `[x]` then prune.
 - [ ] Growth-track copy pass (pastoral tone + recovery review)
 
 ## Pending owner confirmation (defaults applied)
-- [ ] Bootstrap self-hosted vs CDN (D25)   - [ ] keep `/resources.php` + `/quiz.php` aliases only (D28)
+- [x] Bootstrap 5 self-hosted under `assets/vendor/bootstrap/`; imported in head/footer partials (D25)
+- [ ] Keep `/resources.php` + `/quiz.php` aliases only (D28)
 - [ ] `api/Security` stays separate (D24/D26) - [ ] single `main.scss` vs partials (D27)
 - [ ] Guest `/account/data` → 404 (default)
 
 ## Refactor 2026-12-04 (commit after each step)
 - [x] 1 Implementation directory moved to `api`; autoload, requires, and docs updated
-- [ ] 2 `bootstrap.php` → `api/init.php`; Bootstrap 5 in head/footer partials
+- [x] 2 `api/init.php`; Bootstrap 5 imported in head/footer from local vendor assets
 - [ ] 3 Room slugs: migration 005, `RoomRepository::findBySlug`, routes, links, sitemap from DB
 - [ ] 4 Resources from DB: migration 006 + seed, `ResourceRepository`, filters, empty state, `/resources/{slug}`
 - [ ] 5 Hidden routes + admin 404 + `Visitor` (automated = guest); robots without private paths

@@ -2,7 +2,7 @@
 
 use FaithGuard\Auth\Csrf;
 
-require_once __DIR__ . '/api/Auth/bootstrap.php';
+require_once __DIR__ . '/api/init.php';
 
 Csrf::startSession();
 $authStoreUnavailable = false;

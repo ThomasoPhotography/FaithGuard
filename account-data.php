@@ -5,7 +5,7 @@ use FaithGuard\Database\ConnectionFactory;
 use FaithGuard\Repository\EncryptedDataRepository;
 use FaithGuard\Security\EncryptedField;
 
-require_once __DIR__ . '/api/Auth/bootstrap.php';
+require_once __DIR__ . '/api/init.php';
 require_once __DIR__ . '/api/Repository/EncryptedDataRepository.php';
 require_once __DIR__ . '/api/Security/EncryptedField.php';
 

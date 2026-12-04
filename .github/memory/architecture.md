@@ -2,7 +2,7 @@
 Current tree and contracts. `db/config.php` is local and ignored; `db/config.example.php` contains placeholders only.
 
 ## Stack
-PHP 8+, MySQL via PDO, repository layer (parameterised only), Sass-compiled CSS (assets/css/main.scss → main.css; the sass CLI is dev-only), Bootstrap 5 self-hosted, vanilla JS. Tokens are :root custom properties at the top of main.scss; c-* BEM blocks below. Design tokens are centralized in `assets/css/tokens.css`; component styles use `c-*` selectors. No WOFF2 font source files are present, so CSS uses Playfair Display/Inter only when installed locally, then safe system serif and sans-serif fallbacks; there are no external font calls.
+PHP 8+, MySQL via PDO, repository layer (parameterised only), Sass-compiled CSS (assets/css/main.scss → main.css; the sass CLI is dev-only), Bootstrap 5 intended to be self-hosted under `assets/vendor/bootstrap/`, vanilla JS. The official Bootstrap files are not present locally, so imports are not wired and no CDN is used. Tokens are :root custom properties at the top of main.scss; c-* BEM blocks below. Design tokens are centralized in `assets/css/tokens.css`; component styles use `c-*` selectors. No WOFF2 font source files are present, so CSS uses Playfair Display/Inter only when installed locally, then safe system serif and sans-serif fallbacks; there are no external font calls.
 
 CSS structure: use `assets/css/tokens.css` for `:root` custom properties, `components.css` for shared BEM-style `c-*` component blocks and elements, and `site.css` for page composition and responsive layout. Do not introduce `.scss` files or Sass compilation.
 
@@ -11,11 +11,13 @@ CSS structure: use `assets/css/tokens.css` for `:root` custom properties, `compo
 /.htaccess, /router.php, /404.php   clean route dispatch, static-file pass-through, 404 response, security headers, compression, caching, private-path and upload-script denial
 /index.php, /auth.php, /account-data.php  home, auth, and owner-scoped private-data endpoints
 /partials/                          head.php, header.php, footer.php, breadcrumbs.php
-/api/Auth/                          CSRF, auth controller and bootstrap
+/api/init.php                       shared application/auth initialization
+/api/Auth/                          CSRF and auth controller
 /api/Database/                      PDO connection factory
 /api/Repository/                    users, sessions, progress, questionnaire, private data, login attempts
 /api/Security/                      AES-256-GCM encrypted-field helper
-/assets/css/                         tokens.css, components.css, site.css, main.scss, main.css
+/assets/css/                         tokens.css, components.css, site.css (to be consolidated in step 6)
+/assets/vendor/bootstrap/            self-hosted Bootstrap 5 CSS, bundle JS, and license
 /assets/js/                          application.js
 /assets/uploads/                     logo and favicon
 /db/config.php                       web configuration (ignored)

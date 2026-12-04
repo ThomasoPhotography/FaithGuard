@@ -7,12 +7,12 @@ use FaithGuard\Repository\LoginAttemptRepository;
 use FaithGuard\Repository\SessionRepository;
 use FaithGuard\Repository\UserRepository;
 
-require_once __DIR__ . '/Csrf.php';
-require_once __DIR__ . '/AuthController.php';
-require_once __DIR__ . '/../Database/ConnectionFactory.php';
-require_once __DIR__ . '/../Repository/LoginAttemptRepository.php';
-require_once __DIR__ . '/../Repository/UserRepository.php';
-require_once __DIR__ . '/../Repository/SessionRepository.php';
+require_once __DIR__ . '/Auth/Csrf.php';
+require_once __DIR__ . '/Auth/AuthController.php';
+require_once __DIR__ . '/Database/ConnectionFactory.php';
+require_once __DIR__ . '/Repository/LoginAttemptRepository.php';
+require_once __DIR__ . '/Repository/UserRepository.php';
+require_once __DIR__ . '/Repository/SessionRepository.php';
 
 function faithguard_auth_controller(): AuthController
 {

@@ -21,7 +21,7 @@ Catholic learning platform. PHP 8+, MySQL (PDO + repository layer), Bootstrap 5 
 - Respect `FAITHGUARD_INDEXING` for robots/meta/sitemap.
 - All PHP implementation paths use `api/`.
 - No web-server document-root globals.
-- Bootstrap 5 & Bootstrap icons are imported only in `partials/head.php` and `partials/footer.php`; no other CDN or external call.
+- Bootstrap 5 is self-hosted under `assets/vendor/bootstrap/` and imported only in `partials/head.php` and `partials/footer.php`; no CDN or external call.
 - Styling edits go in `assets/css/main.scss`; rebuild with sass `assets/css/main.scss` `assets/css/main.css` --style=compressed --no-source-map; never hand-edit `main.css`. The styling contract is `assets/css/tokens.css` for `:root` custom properties, `components.css` for shared BEM-style `c-*` component blocks and elements, and `site.css` for page composition and responsive layout. No `.scss` files or Sass compilation outside of the main entry point. The styling follows a template in terms of code style, naming, and structure. No inline styles or page-level CSS. Use `c-*` for appearance, Bootstrap grid for structure. Next to it styling is `assets/css/tokens.css` for `:root` custom properties, `components.css` for shared BEM-style `c-*` component blocks and elements, and `site.css` for page composition and responsive layout. No `.scss` files or Sass compilation outside of the main entry point. The styling follows a template in terms of code style, naming, and structure. No inline styles or page-level CSS. Use `c-*` for appearance, Bootstrap grid for structure. Styling template:
 ```
 /*---------------------------------------/*
