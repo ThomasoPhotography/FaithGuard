@@ -4,6 +4,8 @@
 
 ### Added
 - Add FaithGuard schema, authentication, shared UI, and home page.
+- Provision isolated scratch database.
+- Added Faithguard Review Fixes to the agents their memory.
 
 ### Changed
 - Resolve FaithGuard palette, language, policy, and verification decisions.
@@ -16,6 +18,9 @@
 - Load resource listings and details from MySQL.
 - Hide routes and classify automated visitors.
 - Refactor API, routes, resources, and visitor access.
+- Migrate agents to flat Copilot format.
+- Record PHP syntax validation.
+- Consolidate site stylesheets.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
