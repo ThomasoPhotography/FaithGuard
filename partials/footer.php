@@ -19,7 +19,7 @@ $consentSecure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cooki
 <footer class="c-footer">
     <div class="c-footer__inner">
         <a class="c-brand c-brand--footer" href="/" aria-label="FaithGuard home">
-            <img src="/assets/uploads/FaithGuard_Primary_Logo.svg" alt="" width="40" height="40">
+            <img src="/assets/images/FaithGuard_Primary_Logo.svg" alt="" width="40" height="40">
             <span>FaithGuard</span>
         </a>
         <nav aria-label="Footer navigation">

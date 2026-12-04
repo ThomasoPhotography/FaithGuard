@@ -12,7 +12,7 @@ $csrfToken = !\FaithGuard\Auth\Visitor::isAutomated()
 <header class="c-header">
     <nav class="c-header__nav" aria-label="Primary navigation">
         <a class="c-brand" href="/" aria-label="FaithGuard home">
-            <img src="/assets/uploads/FaithGuard_Primary_Logo.svg" alt="" width="44" height="44">
+            <img src="/assets/images/FaithGuard_Primary_Logo.svg" alt="" width="44" height="44">
             <span>FaithGuard</span>
         </a>
         <button class="c-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">

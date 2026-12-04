@@ -37,7 +37,7 @@ RewriteRule ^router\.php$ - [L,NC]
 RewriteRule ^(?:partials|api|db|\.git|\.github|\.claude)(?:/|$) router.php [QSA,NC,L]
 RewriteRule \.scss$ router.php [QSA,NC,L]
 RewriteRule \.php(?:/|$) router.php [QSA,NC,L]
-RewriteRule ^assets/uploads/.*\.(?:php[0-9]*|phtml|phar|cgi|fcgi|pl|py|rb|sh|shtml|asp|aspx|jsp)(?:\..*)?$ - [F,NC,L]
+RewriteRule ^assets/images/.*\.(?:php[0-9]*|phtml|phar|cgi|fcgi|pl|py|rb|sh|shtml|asp|aspx|jsp)(?:\..*)?$ - [F,NC,L]
 RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,NC,L]
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
