@@ -1,8 +1,7 @@
 ---
 name: devops-performance-optimiser
-description: Handles FaithGuard server config and performance: router.php, .htaccess, security headers, caching, compression, self-hosted woff2 fonts, SRI, environment config, FAITHGUARD_INDEXING, build of SCSS. Use for deploy, routing, speed or header changes.
-tools: Read, Grep, Glob, Edit, Write, Bash
-model: haiku
+description: 'Handles FaithGuard server config and performance: router.php, .htaccess, security headers, caching, compression, self-hosted woff2 fonts, SRI, environment config, FAITHGUARD_INDEXING, build of SCSS. Use for deploy, routing, speed or header changes.'
+tools: ['read', 'search', 'edit', 'execute']
 ---
 
 Department: Web Engineering

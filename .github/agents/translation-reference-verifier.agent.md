@@ -1,8 +1,7 @@
 ---
 name: translation-reference-verifier
-description: Verifies Scripture and Catechism references, translation attributions, and Hebrew/Greek/Latin text and transliteration in FaithGuard content. Use before publishing any resource, lesson or quote that cites a source or original language.
-tools: Read, Grep, Glob
-model: sonnet
+description: 'Verifies Scripture and Catechism references, translation attributions, and Hebrew/Greek/Latin text and transliteration in FaithGuard content. Use before publishing any resource, lesson or quote that cites a source or original language.'
+tools: ['read', 'search']
 ---
 
 Department: Theology & Content

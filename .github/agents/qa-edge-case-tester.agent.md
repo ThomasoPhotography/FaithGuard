@@ -1,8 +1,7 @@
 ---
 name: qa-edge-case-tester
-description: Tests FaithGuard changes: PHP syntax, auth edge cases, CSRF failures, routing, forms, responsive layout, console errors. Use after any code change and before declaring work done.
-tools: Read, Grep, Glob, Bash
-model: haiku
+description: 'Tests FaithGuard changes: PHP syntax, auth edge cases, CSRF failures, routing, forms, responsive layout, console errors. Use after any code change and before declaring work done.'
+tools: ['read', 'search', 'execute']
 ---
 
 Department: Web Engineering

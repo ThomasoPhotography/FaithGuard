@@ -1,8 +1,7 @@
 ---
 name: liturgical-calendar-feast-sync-agent
-description: Maintains liturgical-calendar logic and feast/season data for FaithGuard (Advent, Christmas, Lent, Easter, Ordinary Time, solemnities, feasts). Use for any date-dependent content such as seasonal banners, daily readings links, or Room 06 content.
-tools: Read, Grep, Glob, Edit, Write, Bash
-model: haiku
+description: 'Maintains liturgical-calendar logic and feast/season data for FaithGuard (Advent, Christmas, Lent, Easter, Ordinary Time, solemnities, feasts). Use for any date-dependent content such as seasonal banners, daily readings links, or Room 06 content.'
+tools: ['read', 'search', 'edit', 'execute']
 ---
 
 Department: Theology & Content

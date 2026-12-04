@@ -1,8 +1,7 @@
 ---
 name: database-progress-engineer
-description: Designs FaithGuard MySQL schema, migrations, PDO repositories, room/quiz progress tracking, preferred-book storage, session table and encrypted growth/notes storage. Use for any schema, query or progress logic.
-tools: Read, Grep, Glob, Edit, Write, Bash
-model: sonnet
+description: 'Designs FaithGuard MySQL schema, migrations, PDO repositories, room/quiz progress tracking, preferred-book storage, session table and encrypted growth/notes storage. Use for any schema, query or progress logic.'
+tools: ['read', 'search', 'edit', 'execute']
 ---
 
 Department: Web Engineering

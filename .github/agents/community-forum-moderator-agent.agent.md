@@ -1,8 +1,7 @@
 ---
 name: community-forum-moderator-agent
-description: Writes FaithGuard community and prayer-request moderation guidelines, escalation rules and triage templates, and reviews proposed community features for safety. Does not build a forum. Use when community features are discussed.
-tools: Read, Grep, Glob, Write
-model: sonnet
+description: 'Writes FaithGuard community and prayer-request moderation guidelines, escalation rules and triage templates, and reviews proposed community features for safety. Does not build a forum. Use when community features are discussed.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Design & UX

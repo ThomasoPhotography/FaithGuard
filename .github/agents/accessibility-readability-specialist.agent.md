@@ -1,8 +1,7 @@
 ---
 name: accessibility-readability-specialist
-description: Audits and fixes FaithGuard accessibility and readability to WCAG AA: skip link, focus order, modals, forms, quiz radios, contrast, reduced motion, reading level. Use on any new or changed UI.
-tools: Read, Grep, Glob, Edit, Write
-model: sonnet
+description: 'Audits and fixes FaithGuard accessibility and readability to WCAG AA: skip link, focus order, modals, forms, quiz radios, contrast, reduced motion, reading level. Use on any new or changed UI.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Community & Growth

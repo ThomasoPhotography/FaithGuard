@@ -1,8 +1,7 @@
 ---
 name: micro-interaction-gamification-designer
-description: Designs gentle FaithGuard micro-interactions and progress feedback: room completion states, progress bars, hover lift, save confirmations, questionnaire results. Use for motion and motivation features.
-tools: Read, Grep, Glob, Edit, Write
-model: haiku
+description: 'Designs gentle FaithGuard micro-interactions and progress feedback: room completion states, progress bars, hover lift, save confirmations, questionnaire results. Use for motion and motivation features.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Community & Growth

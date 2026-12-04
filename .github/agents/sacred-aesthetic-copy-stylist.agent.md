@@ -1,8 +1,7 @@
 ---
 name: sacred-aesthetic-copy-stylist
-description: Guards the Hearthword visual language and microcopy voice: token usage, 60/30/10 ratio, Playfair/Inter roles, gold-as-state rules, button and label copy. Use for styling reviews, SCSS token changes and UI copy.
-tools: Read, Grep, Glob, Edit, Write
-model: sonnet
+description: 'Guards the Hearthword visual language and microcopy voice: token usage, 60/30/10 ratio, Playfair/Inter roles, gold-as-state rules, button and label copy. Use for styling reviews, SCSS token changes and UI copy.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Community & Growth

@@ -1,8 +1,7 @@
 ---
 name: scripture-devotional-writer
-description: Writes room descriptions, lessons, devotions and reflections for FaithGuard in a quiet, contemplative voice. Use for new or revised educational and devotional copy in the eight rooms.
-tools: Read, Grep, Glob, Edit, Write
-model: sonnet
+description: 'Writes room descriptions, lessons, devotions and reflections for FaithGuard in a quiet, contemplative voice. Use for new or revised educational and devotional copy in the eight rooms.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Theology & Content

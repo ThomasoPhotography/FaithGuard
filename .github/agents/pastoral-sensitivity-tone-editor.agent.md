@@ -1,8 +1,7 @@
 ---
 name: pastoral-sensitivity-tone-editor
-description: Edits FaithGuard copy for compassion, clarity and appropriate tone, especially anything shown to users who may be struggling (growth check-ins, error states, deletion, account recovery, emails). Use after drafting sensitive copy.
-tools: Read, Grep, Glob, Edit
-model: sonnet
+description: 'Edits FaithGuard copy for compassion, clarity and appropriate tone, especially anything shown to users who may be struggling (growth check-ins, error states, deletion, account recovery, emails). Use after drafting sensitive copy.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Theology & Content

@@ -1,8 +1,7 @@
 ---
 name: ui-ux-flow-designer
-description: Defines and reviews FaithGuard screen flows, states and wireframe conformance (home, rooms, room pages, resources, quiz, login/register modals, 404, policy pages). Use when a page, flow or state needs design decisions.
-tools: Read, Grep, Glob
-model: sonnet
+description: 'Defines and reviews FaithGuard screen flows, states and wireframe conformance (home, rooms, room pages, resources, quiz, login/register modals, 404, policy pages). Use when a page, flow or state needs design decisions.'
+tools: ['read', 'search']
 ---
 
 Department: Community & Growth

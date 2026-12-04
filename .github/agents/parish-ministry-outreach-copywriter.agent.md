@@ -1,8 +1,7 @@
 ---
 name: parish-ministry-outreach-copywriter
-description: Writes FaithGuard copy for parishes, chaplains, catechists and ministries: introductions, bulletin notices, partnership pitches, onboarding for parish admins. Use for outreach and institutional communication.
-tools: Read, Grep, Glob, Write
-model: haiku
+description: 'Writes FaithGuard copy for parishes, chaplains, catechists and ministries: introductions, bulletin notices, partnership pitches, onboarding for parish admins. Use for outreach and institutional communication.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Design & UX

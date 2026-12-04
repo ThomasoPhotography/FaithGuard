@@ -1,8 +1,7 @@
 ---
 name: catholic-seo-aeo-strategist
-description: Plans and implements FaithGuard search and answer-engine visibility: titles, meta, canonical, sitemap, robots, llms.txt, structured data, and the FAITHGUARD_INDEXING switch. Use for discoverability, metadata and indexing work.
-tools: Read, Grep, Glob, Edit, Write, Bash
-model: haiku
+description: 'Plans and implements FaithGuard search and answer-engine visibility: titles, meta, canonical, sitemap, robots, llms.txt, structured data, and the FAITHGUARD_INDEXING switch. Use for discoverability, metadata and indexing work.'
+tools: ['read', 'search', 'edit', 'execute']
 ---
 
 Department: Design & UX

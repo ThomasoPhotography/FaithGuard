@@ -1,8 +1,7 @@
 ---
 name: frontend-state-engineer
-description: Builds FaithGuard vanilla JavaScript and SCSS wiring: modals, forms, fetch calls, client UI state, 8-room grid, consent banner, quiz UI. Use for any JS, SCSS or template markup change.
-tools: Read, Grep, Glob, Edit, Write, Bash
-model: sonnet
+description: 'Builds FaithGuard vanilla JavaScript and SCSS wiring: modals, forms, fetch calls, client UI state, 8-room grid, consent banner, quiz UI. Use for any JS, SCSS or template markup change.'
+tools: ['read', 'search', 'edit', 'execute']
 ---
 
 Department: Web Engineering

@@ -1,8 +1,7 @@
 ---
 name: email-onboarding-drip-architect
-description: Designs FaithGuard transactional and onboarding emails: welcome, account verification, password reset, first-room nudges, re-engagement, consent-based. Use for any email copy, sequence or template.
-tools: Read, Grep, Glob, Write
-model: haiku
+description: 'Designs FaithGuard transactional and onboarding emails: welcome, account verification, password reset, first-room nudges, re-engagement, consent-based. Use for any email copy, sequence or template.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Design & UX

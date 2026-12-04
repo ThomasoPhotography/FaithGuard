@@ -1,8 +1,7 @@
 ---
 name: orthodoxy-apologetics-reviewer
-description: Reviews FaithGuard text for fidelity to Catholic teaching (Scripture, Catechism, Magisterium) and for sound apologetics. Use proactively for any lesson, room, quiz, devotion, email or social text that makes a doctrinal claim.
-tools: Read, Grep, Glob
-model: sonnet
+description: 'Reviews FaithGuard text for fidelity to Catholic teaching (Scripture, Catechism, Magisterium) and for sound apologetics. Use proactively for any lesson, room, quiz, devotion, email or social text that makes a doctrinal claim.'
+tools: ['read', 'search']
 ---
 
 Department: Theology & Content

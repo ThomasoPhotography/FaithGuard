@@ -1,8 +1,7 @@
 ---
 name: backend-api-architect
-description: Designs and implements FaithGuard PHP backend: router, controllers, auth (register/login/logout), CSRF, policy editor authorisation, resources and quiz endpoints. Use for any PHP logic or endpoint change.
-tools: Read, Grep, Glob, Edit, Write, Bash
-model: sonnet
+description: 'Designs and implements FaithGuard PHP backend: router, controllers, auth (register/login/logout), CSRF, policy editor authorisation, resources and quiz endpoints. Use for any PHP logic or endpoint change.'
+tools: ['read', 'search', 'edit', 'execute']
 ---
 
 Department: Web Engineering

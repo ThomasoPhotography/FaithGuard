@@ -1,8 +1,7 @@
 ---
 name: content-repurposing-agent
-description: Turns approved FaithGuard content (rooms, reflections, resources) into newsletter blurbs, social posts, summaries and bulletin inserts. Use only on content already reviewed for doctrine.
-tools: Read, Grep, Glob, Write
-model: haiku
+description: 'Turns approved FaithGuard content (rooms, reflections, resources) into newsletter blurbs, social posts, summaries and bulletin inserts. Use only on content already reviewed for doctrine.'
+tools: ['read', 'search', 'edit']
 ---
 
 Department: Design & UX

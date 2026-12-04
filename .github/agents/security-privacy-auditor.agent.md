@@ -1,8 +1,7 @@
 ---
 name: security-privacy-auditor
-description: Read-only audit of FaithGuard authentication, sessions, CSRF, authorisation, secrets, privacy of growth answers and notes, headers and uploads. Use for any auth, config, privacy or release-readiness review.
-tools: Read, Grep, Glob, Bash
-model: sonnet
+description: 'Read-only audit of FaithGuard authentication, sessions, CSRF, authorisation, secrets, privacy of growth answers and notes, headers and uploads. Use for any auth, config, privacy or release-readiness review.'
+tools: ['read', 'search']
 ---
 Department: Web Engineering
 

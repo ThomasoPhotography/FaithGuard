@@ -1,8 +1,7 @@
 ---
 name: habit-recovery-specialist
-description: Shapes the private Growth track (purity, patience, peace in prayer) and recovery-aware guidance: question design, resource pointers, escalation wording, privacy requirements. Use for any growth/habit/addiction-adjacent feature or copy.
-tools: Read, Grep, Glob
-model: sonnet
+description: 'Shapes the private Growth track (purity, patience, peace in prayer) and recovery-aware guidance: question design, resource pointers, escalation wording, privacy requirements. Use for any growth/habit/addiction-adjacent feature or copy.'
+tools: ['read', 'search']
 ---
 
 Department: Theology & Content
