@@ -19,8 +19,9 @@ final class ResourceRepository
         $parameters = [];
 
         if ($query !== '') {
-            $conditions[] = 'LOWER(CONCAT_WS(\' \', title, category, summary, body)) LIKE :query';
-            $parameters[':query'] = '%' . strtolower($query) . '%';
+            $conditions[] = 'LOWER(CONCAT_WS(\' \', title, category, summary, body)) LIKE :query ESCAPE \'!\'';
+            $escapedQuery = strtr(strtolower($query), ['!' => '!!', '%' => '!%', '_' => '!_']);
+            $parameters[':query'] = '%' . $escapedQuery . '%';
         }
 
         if ($category !== '') {
