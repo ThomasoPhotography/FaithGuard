@@ -16,6 +16,7 @@
 - Load resource listings and details from MySQL.
 - Hide routes and classify automated visitors.
 - Refactor API, routes, resources, and visitor access.
+- Consolidate stylesheets and brand assets.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
@@ -26,6 +27,7 @@
 
 ### Fixed
 - Track self-hosted Bootstrap assets.
+- Hide account-data route from guests.
 
 ### Security
 - Harden member data and policy publishing controls.

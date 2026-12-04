@@ -45,5 +45,8 @@ Read me first. Keep short. Tick `[x]` then prune.
 - [x] 4 Resources from DB: migration 006 + seed, `ResourceRepository`, filters, empty state, `/resources/{slug}`
 - [x] 5 Hidden routes + admin 404 + `Visitor` (automated = guest); robots without private paths
 - [x] 6 Assets; `main.scss` → `main.css`; move brand assets to `assets/images`; remove old CSS
-- [ ] 7 Run full route matrix + `php -l` on every file
+- [x] 7 Run full route matrix + `php -l` on every file
 - [ ] 8 (owner approval only) consolidate db files (D26)
+
+## Validation follow-up
+- [ ] Re-run DB-backed route checks with a configured MySQL instance; local requests returned 503 fallbacks.
