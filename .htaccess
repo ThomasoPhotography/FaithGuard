@@ -1,6 +1,10 @@
 Options -Indexes
 DirectoryIndex router.php index.php
 
+<IfModule mod_dir.c>
+    DirectorySlash Off
+</IfModule>
+
 <IfModule mod_headers.c>
     Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'"
     Header always set X-Content-Type-Options "nosniff"
@@ -34,11 +38,12 @@ DirectoryIndex router.php index.php
 
 RewriteEngine On
 RewriteRule ^router\.php$ - [L,NC]
-RewriteRule ^(?:partials|api|db|\.git|\.github|\.claude)(?:/|$) router.php [QSA,NC,L]
+RewriteRule ^(?:partials|api|db|Docs|\.git|\.github|\.claude)(?:/|$) router.php [QSA,NC,L]
 RewriteRule \.scss$ router.php [QSA,NC,L]
 RewriteRule \.php(?:/|$) router.php [QSA,NC,L]
 RewriteRule ^assets/uploads/.*\.(?:php[0-9]*|phtml|phar|cgi|fcgi|pl|py|rb|sh|shtml|asp|aspx|jsp)(?:\..*)?$ - [F,NC,L]
-RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,NC,L]
+RewriteRule (^|/)\.(?!well-known(?:/|$)) router.php [QSA,NC,L]
+RewriteRule ^(?:rooms|legal)/?$ router.php [QSA,NC,L]
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]

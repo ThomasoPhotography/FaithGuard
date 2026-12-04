@@ -25,16 +25,6 @@ if (!in_array($method, ['GET', 'POST'], true)) {
     exit;
 }
 
-if (
-    $method === 'POST'
-    && !Csrf::verify(isset($_POST['csrf_token']) ? $_POST['csrf_token'] : null)
-) {
-    http_response_code(403);
-    header('Content-Type: text/plain; charset=utf-8');
-    echo 'The request could not be verified.';
-    exit;
-}
-
 try {
     $userId = faithguard_authenticated_user_id();
 } catch (PDOException $exception) {
@@ -46,9 +36,18 @@ try {
 }
 $faithguardSessionValidated = true;
 if ($userId === null) {
-    http_response_code(401);
+    http_response_code(404);
+    require __DIR__ . '/404.php';
+    exit;
+}
+
+if (
+    $method === 'POST'
+    && !Csrf::verify(isset($_POST['csrf_token']) ? $_POST['csrf_token'] : null)
+) {
+    http_response_code(403);
     header('Content-Type: text/plain; charset=utf-8');
-    echo 'Sign in to manage your private data.';
+    echo 'The request could not be verified.';
     exit;
 }
 

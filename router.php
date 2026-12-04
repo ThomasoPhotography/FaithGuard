@@ -32,7 +32,8 @@ if (\FaithGuard\Auth\Visitor::isAutomated()) {
 
 if (
     strpos($path, "\0") !== false
-    || preg_match('#^/(?:partials|api|db|\.git|\.github|\.claude)(?:/|$)#i', $path) === 1
+    || preg_match('#^/(?:partials|api|db|Docs|\.git|\.github|\.claude)(?:/|$)#i', $path) === 1
+    || preg_match('#(?:^|/)\.(?!well-known(?:/|$))#i', $path) === 1
     || preg_match('/\.scss\z/i', $path) === 1
 ) {
     http_response_code(404);

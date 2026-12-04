@@ -63,8 +63,9 @@ $publicPaths = [
     '/legal/cookies',
     '/legal/terms',
 ];
+$isPublicResource = preg_match('#\A/resources/[a-z0-9-]+\z#', $canonicalPath) === 1;
 $pageIndexable = Csrf::indexingEnabled($configuration)
-    && in_array($canonicalPath, $publicPaths, true)
+    && (in_array($canonicalPath, $publicPaths, true) || $isPublicResource)
     && http_response_code() < 400;
 $canonicalUrl = SiteUrls::absolute($configuration, $canonicalPath);
 if (!$pageIndexable && !headers_sent()) {
