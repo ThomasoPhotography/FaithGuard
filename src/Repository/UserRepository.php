@@ -108,4 +108,21 @@ final class UserRepository
 
         return $isActive !== false && (bool) $isActive;
     }
+
+    public function updatePreferredBook(int $userId, string $preferredBook): bool
+    {
+        if ($userId < 1 || !self::isPreferredBookAllowed($preferredBook)) {
+            throw new InvalidArgumentException('A valid user id and canonical preferred book are required.');
+        }
+
+        $statement = $this->pdo->prepare(
+            'UPDATE users SET preferred_book = :preferred_book WHERE id = :user_id'
+        );
+        $statement->execute([
+            ':preferred_book' => $preferredBook,
+            ':user_id' => $userId,
+        ]);
+
+        return $statement->rowCount() > 0;
+    }
 }

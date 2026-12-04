@@ -1,4 +1,5 @@
 <?php
+http_response_code(404);
 $pageTitle = 'Page not found | FaithGuard';
 $pageDescription = 'The page you requested could not be found.';
 $canonicalPath = '/404';

@@ -14,6 +14,18 @@
     transform: translateY(0);
 }
 
+.c-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .c-header {
     position: sticky;
     z-index: 100;
@@ -328,6 +340,12 @@
     border-radius: var(--radius-small);
     color: var(--color-text);
     background: var(--color-canvas);
+}
+
+.c-modal input[type="checkbox"],
+.c-modal input[type="radio"] {
+    width: auto;
+    min-height: auto;
 }
 
 .c-alert {

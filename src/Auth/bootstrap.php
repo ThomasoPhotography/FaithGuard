@@ -18,6 +18,10 @@ function faithguard_auth_controller(): AuthController
 {
     $config = Csrf::configuration();
     $pdo = ConnectionFactory::fromConfig($config);
+    $trustedProxies = isset($config['security']['trusted_proxies'])
+        && is_array($config['security']['trusted_proxies'])
+        ? $config['security']['trusted_proxies']
+        : [];
 
     return new AuthController(
         new UserRepository($pdo),
@@ -25,7 +29,8 @@ function faithguard_auth_controller(): AuthController
         new LoginAttemptRepository($pdo),
         isset($config['security']['data_key']) && is_string($config['security']['data_key'])
             ? $config['security']['data_key']
-            : ''
+            : '',
+        $trustedProxies
     );
 }
 

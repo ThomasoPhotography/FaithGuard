@@ -20,7 +20,7 @@
 - N/A
 
 ### Security
-- N/A
+- Harden member data and policy publishing controls.
 
 ## [0.1.4-alpha] - 2026-12-02
 

@@ -15,6 +15,14 @@
     const modalTriggers = document.querySelectorAll("[data-open-modal]");
     let lastModalTrigger = null;
 
+    if (new URLSearchParams(window.location.search).get("login") === "1") {
+        const loginModal = document.getElementById("login-modal");
+        if (loginModal && typeof loginModal.showModal === "function") {
+            loginModal.showModal();
+            lastModalTrigger = document.querySelector('[data-open-modal="login-modal"]');
+        }
+    }
+
     modalTriggers.forEach((trigger) => {
         trigger.addEventListener("click", () => {
             const modal = document.getElementById(trigger.dataset.openModal);
@@ -36,6 +44,28 @@
         modal.addEventListener("click", (event) => {
             if (event.target === modal) {
                 closeModal(modal);
+            }
+        });
+
+        modal.addEventListener("keydown", (event) => {
+            if (event.key !== "Tab") {
+                return;
+            }
+            const focusable = Array.from(modal.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            ));
+            if (focusable.length === 0) {
+                event.preventDefault();
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
             }
         });
 
@@ -108,7 +138,9 @@
     }
 
     const consentBanner = document.querySelector("[data-consent-banner]");
-    const consentCookieName = "faithguard_consent";
+    const consentCookieName = consentBanner ? consentBanner.dataset.cookieName : "";
+    const consentCookieDays = consentBanner ? Number(consentBanner.dataset.cookieDays) : 7;
+    const consentCookieSecure = consentBanner && consentBanner.dataset.cookieSecure === "true";
 
     function readConsent() {
         return document.cookie
@@ -124,8 +156,9 @@
         button.addEventListener("click", () => {
             const choice = button.dataset.consent === "all" ? "all" : "necessary";
             const expires = new Date();
-            expires.setDate(expires.getDate() + 7);
-            document.cookie = `${consentCookieName}=${choice}; expires=${expires.toUTCString()}; path=/; SameSite=Lax`;
+            expires.setDate(expires.getDate() + consentCookieDays);
+            const secure = consentCookieSecure || window.location.protocol === "https:" ? "; Secure" : "";
+            document.cookie = `${consentCookieName}=${choice}; expires=${expires.toUTCString()}; path=/; SameSite=Lax${secure}`;
             consentBanner.hidden = true;
         });
     });

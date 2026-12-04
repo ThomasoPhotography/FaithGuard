@@ -1,4 +1,21 @@
 <?php require_once __DIR__ . '/../src/Auth/bootstrap.php'; ?>
+<?php
+$faithguardConfig = \FaithGuard\Auth\Csrf::configuration();
+$consentConfig = isset($faithguardConfig['consent']) && is_array($faithguardConfig['consent'])
+    ? $faithguardConfig['consent']
+    : [];
+$consentCookieName = isset($consentConfig['cookie_name']) && is_string($consentConfig['cookie_name'])
+    && preg_match('/\A[A-Za-z0-9_-]{1,64}\z/', $consentConfig['cookie_name']) === 1
+    ? $consentConfig['cookie_name']
+    : 'faithguard_consent';
+$consentDays = isset($consentConfig['days']) && is_int($consentConfig['days'])
+    ? max(1, min(365, $consentConfig['days']))
+    : 7;
+$sessionConfig = isset($faithguardConfig['session']) && is_array($faithguardConfig['session'])
+    ? $faithguardConfig['session']
+    : [];
+$consentSecure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cookie_secure'] === true;
+?>
 <footer class="c-footer">
     <div class="c-footer__inner">
         <a class="c-brand c-brand--footer" href="/" aria-label="FaithGuard home">
@@ -7,8 +24,9 @@
         </a>
         <nav aria-label="Footer navigation">
             <ul class="c-footer__links">
-                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="/rooms">Rooms</a></li>
                 <li><a href="/resources.php">Resources</a></li>
+                <li><a href="/quiz.php">Quiz</a></li>
                 <li><a href="/legal/privacy">Privacy</a></li>
                 <li><a href="/legal/cookies">Cookie policy</a></li>
                 <li><a href="/legal/terms">Terms</a></li>
@@ -18,10 +36,18 @@
     <p class="c-footer__copyright">&copy; <?= date('Y') ?> FaithGuard</p>
 </footer>
 
-<aside class="c-consent-banner" data-consent-banner hidden aria-label="Cookie preference">
+<aside
+    class="c-consent-banner"
+    data-consent-banner
+    data-cookie-name="<?= htmlspecialchars($consentCookieName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+    data-cookie-days="<?= $consentDays ?>"
+    data-cookie-secure="<?= $consentSecure ? 'true' : 'false' ?>"
+    hidden
+    aria-label="Cookie preference"
+>
     <div>
         <p class="c-consent-banner__title">Cookie preference</p>
-        <p>Choose whether FaithGuard may remember your cookie preference.</p>
+        <p>FaithGuard currently uses necessary cookies only. Your preference is saved for <?= $consentDays ?> days.</p>
     </div>
     <div class="c-consent-banner__actions">
         <button class="c-button c-button--secondary" type="button" data-consent="necessary">Necessary only</button>

@@ -170,12 +170,12 @@ final class EncryptedDataRepository
 
         $this->pdo->beginTransaction();
         try {
-            $attempts = $this->pdo->prepare('DELETE FROM questionnaire_attempts WHERE user_id = :user_id');
-            $attempts->execute([':user_id' => $userId]);
             $answers = $this->pdo->prepare('DELETE FROM growth_answers WHERE user_id = :user_id');
             $answers->execute([':user_id' => $userId]);
             $notes = $this->pdo->prepare('DELETE FROM notes WHERE user_id = :user_id');
             $notes->execute([':user_id' => $userId]);
+            $attempts = $this->pdo->prepare('DELETE FROM questionnaire_attempts WHERE user_id = :user_id');
+            $attempts->execute([':user_id' => $userId]);
             $this->pdo->commit();
         } catch (\Throwable $exception) {
             if ($this->pdo->inTransaction()) {

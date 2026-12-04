@@ -4,8 +4,8 @@ return [
     'app' => [
         'env' => 'development',
         'debug' => false,
-        'base_url' => 'http://localhost',
-        'indexing' => false,
+        'base_url' => rtrim(getenv('FAITHGUARD_BASE_URL') ?: 'http://localhost', '/'),
+        'indexing' => strtolower(trim((string) (getenv('FAITHGUARD_INDEXING') ?: 'off'))) === 'on',
         'root' => dirname(__DIR__),
         'timezone' => 'UTC',
     ],
@@ -30,6 +30,7 @@ return [
     ],
     'security' => [
         'data_key' => '',
+        'trusted_proxies' => [],
     ],
     'mail' => [
         'from_email' => 'noreply@example.invalid',

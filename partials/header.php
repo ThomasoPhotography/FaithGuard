@@ -1,5 +1,7 @@
 <?php
-$isSignedIn = isset($_SESSION['user_id']);
+$isSignedIn = isset($_SESSION['user_id'])
+    && isset($faithguardSessionValidated)
+    && $faithguardSessionValidated === true;
 $csrfToken = isset($_SESSION['csrf_token']) && is_string($_SESSION['csrf_token'])
     ? $_SESSION['csrf_token']
     : '';
@@ -17,11 +19,13 @@ $csrfToken = isset($_SESSION['csrf_token']) && is_string($_SESSION['csrf_token']
         </button>
         <div class="c-header__menu" id="primary-menu">
             <ul class="c-nav-list">
-                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="/rooms">Rooms</a></li>
                 <li><a href="/resources.php">Resources</a></li>
+                <li><a href="/quiz.php">Quiz</a></li>
             </ul>
             <div class="c-account-actions">
                 <?php if ($isSignedIn): ?>
+                    <a class="c-button c-button--secondary" href="/account/data">Your private data</a>
                     <form method="post" action="/auth.php?route=logout">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
                         <button class="c-button c-button--secondary" type="submit">Sign out</button>

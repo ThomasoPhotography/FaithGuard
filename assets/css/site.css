@@ -51,3 +51,90 @@ a {
 label {
     font-weight: 700;
 }
+
+.c-page-section {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 80px;
+}
+
+.c-resource-toolbar,
+.c-resource-grid,
+.c-resource-card,
+.c-room-content,
+.c-quiz {
+    box-sizing: border-box;
+}
+
+.c-resource-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.c-resource-toolbar input,
+.c-resource-toolbar select {
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    color: var(--color-text);
+    background: var(--color-surface);
+}
+
+.c-resource-toolbar input {
+    flex: 1;
+}
+
+.c-resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.c-resource-card,
+.c-room-content,
+.c-quiz {
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+}
+
+.c-resource-card h2 {
+    font-size: 1.35rem;
+}
+
+.c-room-content,
+.c-quiz {
+    max-width: 760px;
+}
+
+.c-quiz fieldset {
+    margin: 24px 0;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+}
+
+.c-quiz label {
+    display: block;
+    margin: 10px 0;
+}
+
+@media (max-width: 1023px) {
+    .c-resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639px) {
+    .c-resource-toolbar,
+    .c-resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .c-resource-toolbar {
+        display: grid;
+    }
+}

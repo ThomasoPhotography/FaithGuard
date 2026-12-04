@@ -39,7 +39,7 @@ final class QuestionnaireAttemptRepository
                 'SELECT attempt_number, attempted_at, result_ciphertext, result_nonce, result_auth_tag '
                 . 'FROM questionnaire_attempts '
                 . 'WHERE user_id = :user_id AND questionnaire_key = :questionnaire_key '
-                . 'ORDER BY attempt_number DESC LIMIT 1'
+                . 'ORDER BY attempt_number DESC LIMIT 1 FOR UPDATE'
             );
             $latest->execute([
                 ':user_id' => $userId,
