@@ -30,3 +30,18 @@ Read me first. Keep short. Tick `[x]` then prune.
 - [x] Write and align contemplative copy for the eight room pages and room hub
 - [ ] Review NRSVue quotation licensing before publishing scripture text
 - [ ] Growth-track copy pass (pastoral tone + recovery review)
+
+## Pending owner confirmation (defaults applied)
+- [ ] Bootstrap self-hosted vs CDN (D25)   - [ ] keep `/resources.php` + `/quiz.php` aliases only (D28)
+- [ ] `src/Security` stays separate (D24/D26) - [ ] single `main.scss` vs partials (D27)
+- [ ] Guest `/account/data` → 404 (default)
+
+## Refactor 2026-12-04 (commit after each step)
+- [ ] 1 `git mv src api`; update autoload, requires, docs; no `src/` left
+- [ ] 2 `bootstrap.php` → `api/init.php`; Bootstrap 5 in head/footer partials
+- [ ] 3 Room slugs: migration 005, `RoomRepository::findBySlug`, routes, links, sitemap from DB
+- [ ] 4 Resources from DB: migration 006 + seed, `ResourceRepository`, filters, empty state, `/resources/{slug}`
+- [ ] 5 Hidden routes + admin 404 + `Visitor` (automated = guest); robots without private paths
+- [ ] 6 Assets; `main.scss` → `main.css`; remove old CSS
+- [ ] 7 Run full route matrix + `php -l` on every file
+- [ ] 8 (owner approval only) consolidate db files (D26)
