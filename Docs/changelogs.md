@@ -17,6 +17,7 @@
 - Hide routes and classify automated visitors.
 - Refactor API, routes, resources, and visitor access.
 - Consolidate stylesheets and brand assets.
+- Record route and asset refactor validation.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
