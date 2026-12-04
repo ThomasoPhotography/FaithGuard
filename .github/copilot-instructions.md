@@ -19,6 +19,38 @@ Catholic learning platform. PHP 8+, MySQL (PDO + repository layer), Bootstrap 5 
 - Every PHP file must pass `php -l`. JS must run with no console or CSRF errors.
 - No new third-party dependencies, no unrequested features, no external font/CDN calls. Self-host Playfair Display + Inter (woff2, system fallbacks). Scripts/styles from outside carry SRI.
 - Respect `FAITHGUARD_INDEXING` for robots/meta/sitemap.
+- All paths are `api/`, never `src/`.
+- No `$_SERVER['DOCUMENT_ROOT']`.
+- Bootstrap 5 & Bootstrap icons are imported only in `partials/head.php` and `partials/footer.php`; no other CDN or external call.
+- Styling edits go in `assets/css/main.scss`; rebuild with sass `assets/css/main.scss` `assets/css/main.css` --style=compressed --no-source-map; never hand-edit `main.css`. The styling contract is `assets/css/tokens.css` for `:root` custom properties, `components.css` for shared BEM-style `c-*` component blocks and elements, and `site.css` for page composition and responsive layout. No `.scss` files or Sass compilation outside of the main entry point. The styling follows a template in terms of code style, naming, and structure. No inline styles or page-level CSS. Use `c-*` for appearance, Bootstrap grid for structure. Next to it styling is `assets/css/tokens.css` for `:root` custom properties, `components.css` for shared BEM-style `c-*` component blocks and elements, and `site.css` for page composition and responsive layout. No `.scss` files or Sass compilation outside of the main entry point. The styling follows a template in terms of code style, naming, and structure. No inline styles or page-level CSS. Use `c-*` for appearance, Bootstrap grid for structure. Styling template:
+```
+/*---------------------------------------/*
+ # SETTINGS
+/*---------------------------------------*/
+
+/*---------------------------------------/*
+ # GENERIC - BOOTSTRAP
+/*---------------------------------------*/
+
+/*---------------------------------------/*
+ # ELEMENTS
+/*---------------------------------------*/
+
+/*---------------------------------------/*
+ # OBJECTS
+/*---------------------------------------*/
+
+/*---------------------------------------/*
+ # COMPONENTS
+/*---------------------------------------*/
+
+/*---------------------------------------/*
+ # UTILITIES
+/*---------------------------------------*/
+```
+- Rooms and resources are read from the DB; never hard-code them.
+- Admin and non-public URLs return the standard 404 to unauthorised users; never 403, never a redirect.
+- Database file consolidation (D26) happens only after the owner says so.
 
 ## Security non-negotiables
 
@@ -28,6 +60,7 @@ Catholic learning platform. PHP 8+, MySQL (PDO + repository layer), Bootstrap 5 
 - Registration includes **Preferred Biblical Book** (validated against an allow-list, persisted on the account).
 - `/quiz` requires an authenticated user. Policy editor requires the `policy.publish` permission, never just "logged in".
 - Growth-track answers and notes: encrypted at rest, excluded from admin views, included in member export, never logged.
+- Admin and non-public URLs return the standard 404 to unauthorised users; never 403, never a redirect.
 
 ## Design tokens (60 / 30 / 10 — never invert)
 

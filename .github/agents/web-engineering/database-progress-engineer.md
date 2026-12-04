@@ -14,6 +14,7 @@ Owns data model and repository layer.
 ## Rules
 
 - Every query is a PDO prepared statement with bound params; repositories only, no SQL in views/controllers.
+- Migrations 005 (`rooms.slug` unique, backfill the 8 slugs) and 006 (`resources`: slug, type, media, title, summary, source_url, status, published_at; `room_resources`), plus a seed. LIKE-escape the search. Do not consolidate until told.
 - Migrations are additive and reversible; provide `up` and `down`. Use `utf8mb4`.
 - `users.preferred_book` (validated from a canonical book list), `users.is_active`, `sessions` (id hash, user_id, created, expires, invalidated_at), `policies` (slug, version, status, effective_at), `permissions` (`policy.publish`).
 - Progress: `room_progress` per user+room (8 rooms), lessons completed, questionnaire attempts (pass = 4/5, one retake after 24 hours).

@@ -19,6 +19,7 @@ Verify, do not redesign. You may run commands; you do not edit app code (report 
 - Routes: `/resources` and `/resources.php` list items (no "Resource not found"); unknown URL → custom 404; `robots`, `sitemap`, `llms.txt` resolve via `__DIR__`.
 - Grep gates: `DOCUMENT_ROOT`, JS `random`/`crypto` near "csrf", `// ...`, hardcoded keys, string-concatenated SQL.
 - UI: 8 cards `01`–`08`, skip link first tab stop, consent banner re-appears after 7 days, no console errors, layout at 1440/1024/390.
+- Run the route matrix below plus an empty-database resources test.
 
 ## Output
 

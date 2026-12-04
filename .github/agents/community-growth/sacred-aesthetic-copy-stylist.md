@@ -19,6 +19,7 @@ Visual and verbal consistency.
 - Tokens live in one SCSS partial as CSS custom properties; no literal hex elsewhere; no page-level CSS.
 - Microcopy: quiet, plain, concrete verbs ("Create account", "Enter the Rooms"). No debug text, no exclamation marks.
 - Contrast: off-white on canvas 14:1; gold on canvas only for labels.
+- Tokens live in `main.scss`; flag literal hex outside the token block.
 
 ## Output
 

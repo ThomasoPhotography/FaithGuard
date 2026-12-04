@@ -14,6 +14,9 @@ Infrastructure and delivery.
 ## Rules
 
 - Clean routes plus `.php` aliases (`/resources.php`, `/quiz.php`); custom 404; paths via `__DIR__` only.
+- `.htaccess` sends everything to `router.php`, denies `/api`, `/db`, `/partials`, `/.github`, `*.scss`, direct `*.php`.
+- Allow mp4/webm with range requests.
+- CSP media-src 'self'.
 - Fonts: self-hosted Playfair Display and Inter as woff2, `font-display: swap`, preload the critical weight, system fallbacks. No Google Fonts or CDN calls.
 - Any third-party asset needs SRI and a justification; default is none.
 - Headers: CSP (self only), `nosniff`, referrer policy, HSTS, frame protection.

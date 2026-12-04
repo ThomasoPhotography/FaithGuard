@@ -20,6 +20,7 @@ Discoverability without compromising privacy.
 - `llms.txt`: concise site summary, key public URLs, usage note; no private routes.
 - Content claims must pass `orthodoxy-apologetics-reviewer`. No keyword stuffing; no external trackers.
 - Run `php -l` on PHP files touched.
+- Sitemap slugs come from the DB; private paths never listed.
 
 ## Output
 

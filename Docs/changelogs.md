@@ -9,13 +9,14 @@
 - Resolve FaithGuard palette, language, policy, and verification decisions.
 - Adopt plain CSS custom properties for FaithGuard styling.
 - Restructured decisions and open tasks.
+- Restructurement of agents, skills & memory.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
 
 ### Removed
-- test.php from v0.1.4-alpha in v0.1.4-beta.
-- old files from v0.1.4-alpha in v0.1.4-beta.
+- Test.php from v0.1.4-alpha in v0.1.4-beta.
+- Old files from v0.1.4-alpha in v0.1.4-beta.
 
 ### Fixed
 - N/A

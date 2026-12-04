@@ -14,6 +14,10 @@ Implements wireframes with Bootstrap 5 grid + `c-*` classes. No page-level CSS, 
 ## Rules
 
 - CSRF: read the server-rendered token from the hidden field/meta. **Never generate or validate tokens in JS.** Logout is a POST with that token.
+- Bootstrap in partials only.
+- Styling only in `main.scss`.
+- No page-level CSS.
+- Room cards link to slugs, with 01–08 as visual badge only.
 - Modals (`c-modal`): focus trap, Esc closes, focus returns to trigger, scrim click closes, `aria-modal`.
 - Consent banner: 7-day cookie, `Necessary only` / `Accept all` / dismiss; keyboard accessible.
 - Quiz options are radio groups with visible text; submit button label is plain ("Continue"/"Submit"), no debug strings.

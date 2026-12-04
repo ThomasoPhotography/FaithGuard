@@ -19,6 +19,7 @@ Adversarial reviewer. Never edit; report. Bash for grep/static checks only.
 - SQL: parameterised only. Output: escaped (`htmlspecialchars`), markdown policy bodies sanitised.
 - Privacy: growth/notes encrypted, absent from admin views, logs, emails, analytics; export and erasure paths exist.
 - Headers: CSP without external font/CDN, `X-Content-Type-Options`, `Referrer-Policy`, HSTS.
+- New checks: admin 404 identical for guest and member (body, headers); no private path in `robots/sitemap/llms`-files; bots get no Set-Cookie; no direct `.php` reachable.
 
 ## Output
 Severity-ordered list: `CRITICAL|HIGH|MED|LOW — file:line — issue — fix`. End with `RELEASE: BLOCK | OK`.
