@@ -5,9 +5,9 @@ use FaithGuard\Database\ConnectionFactory;
 use FaithGuard\Repository\PermissionRepository;
 use FaithGuard\Repository\PolicyRepository;
 
-require_once __DIR__ . '/src/Auth/bootstrap.php';
-require_once __DIR__ . '/src/Repository/PermissionRepository.php';
-require_once __DIR__ . '/src/Repository/PolicyRepository.php';
+require_once __DIR__ . '/api/Auth/bootstrap.php';
+require_once __DIR__ . '/api/Repository/PermissionRepository.php';
+require_once __DIR__ . '/api/Repository/PolicyRepository.php';
 
 Csrf::startSession();
 $userId = null;

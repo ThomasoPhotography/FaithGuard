@@ -79,11 +79,11 @@ You coordinate; the department agents do heavy work. Delegate by invoking the na
 - JS-generated CSRF token, or CSRF compared without `hash_equals()`.
 - Logout that touches the session before CSRF passes.
 - Login without the active-account check.
-- `$_SERVER['DOCUMENT_ROOT']`, hardcoded secret, or concatenated SQL.
+- web-server document-root globals, hardcoded secret, or concatenated SQL.
 - Growth data visible to admins, logged, or in an email.
 - Partial/placeholder code in a delivered file.
 - Open question in `open-tasks.md` "Blocking questions" that the task depends on: ask the owner instead of guessing.
-- "src/ path remains", "room numbers in URLs", "hard-coded resources", "admin URL returns anything but the standard 404 to non-admins", "private path listed in robots".
+- "`api/` path remains stale", "room numbers in URLs", "hard-coded resources", "admin URL returns anything but the standard 404 to non-admins", "private path listed in robots".
 
 ## Output rules for agents
 

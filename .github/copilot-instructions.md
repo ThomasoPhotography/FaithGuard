@@ -13,14 +13,14 @@ Catholic learning platform. PHP 8+, MySQL (PDO + repository layer), Bootstrap 5 
 ## Code output
 
 - Edited files are returned as **complete replacements**. Never `// ... rest of code`, `...`, or "unchanged" placeholders.
-- Paths use `__DIR__`. Never `$_SERVER['DOCUMENT_ROOT']`.
+- Paths use `__DIR__`. Never use web-server document-root globals.
 - Secrets live only in `db/config.php` (git-ignored). Ship `db/config.example.php` with empty/placeholder values. Never hardcode keys.
 - All SQL is parameterised and goes through the repository layer.
 - Every PHP file must pass `php -l`. JS must run with no console or CSRF errors.
 - No new third-party dependencies, no unrequested features, no external font/CDN calls. Self-host Playfair Display + Inter (woff2, system fallbacks). Scripts/styles from outside carry SRI.
 - Respect `FAITHGUARD_INDEXING` for robots/meta/sitemap.
-- All paths are `api/`, never `src/`.
-- No `$_SERVER['DOCUMENT_ROOT']`.
+- All PHP implementation paths use `api/`.
+- No web-server document-root globals.
 - Bootstrap 5 & Bootstrap icons are imported only in `partials/head.php` and `partials/footer.php`; no other CDN or external call.
 - Styling edits go in `assets/css/main.scss`; rebuild with sass `assets/css/main.scss` `assets/css/main.css` --style=compressed --no-source-map; never hand-edit `main.css`. The styling contract is `assets/css/tokens.css` for `:root` custom properties, `components.css` for shared BEM-style `c-*` component blocks and elements, and `site.css` for page composition and responsive layout. No `.scss` files or Sass compilation outside of the main entry point. The styling follows a template in terms of code style, naming, and structure. No inline styles or page-level CSS. Use `c-*` for appearance, Bootstrap grid for structure. Next to it styling is `assets/css/tokens.css` for `:root` custom properties, `components.css` for shared BEM-style `c-*` component blocks and elements, and `site.css` for page composition and responsive layout. No `.scss` files or Sass compilation outside of the main entry point. The styling follows a template in terms of code style, naming, and structure. No inline styles or page-level CSS. Use `c-*` for appearance, Bootstrap grid for structure. Styling template:
 ```

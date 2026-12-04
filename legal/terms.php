@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../src/Policy/PublishedPolicy.php';
+require_once __DIR__ . '/../api/Policy/PublishedPolicy.php';
 
 $policyUnavailable = false;
 try {

@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . '/../src/Auth/bootstrap.php'; ?>
+<?php require_once __DIR__ . '/../api/Auth/bootstrap.php'; ?>
 <?php
 $faithguardConfig = \FaithGuard\Auth\Csrf::configuration();
 $consentConfig = isset($faithguardConfig['consent']) && is_array($faithguardConfig['consent'])

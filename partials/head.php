@@ -1,7 +1,7 @@
 <?php
 
-require_once __DIR__ . '/../src/Auth/bootstrap.php';
-require_once __DIR__ . '/../src/Seo/SiteUrls.php';
+require_once __DIR__ . '/../api/Auth/bootstrap.php';
+require_once __DIR__ . '/../api/Seo/SiteUrls.php';
 
 use FaithGuard\Auth\Csrf;
 use FaithGuard\Seo\SiteUrls;

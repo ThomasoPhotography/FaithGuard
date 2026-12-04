@@ -154,7 +154,7 @@
 - Rename user retrieval methods for consistency and clarity.
 - No full name needed to register, will be automatic in update.
 - ID's.
-- Update file includes to use DOCUMENT_ROOT for consistent path resolution across multiple files.
+- Update file includes to use deterministic directory-relative paths across multiple files.
 - Implement CSRF token system with biblical character encoding
 - Added a new helper class `CsrfTokenGenerator` for generating CSRF tokens that include a biblical character reference.
 - Enhanced `FaithGuardRepository` with methods for creating, validating, consuming, and managing CSRF tokens in the database.
@@ -601,7 +601,7 @@
 - SCSS file `style.scss` and CSS compiled from SCSS renamed to `main.scss`.
 - Renamed the Javascript file from `resources.js` to `messaging.js`.
 - Renamed folder `img` to `uploads`.
-- Renamed folder `src` to `api`.
+- Renamed the implementation folder to `api`.
 - Renamed file on path `/database` from `database.php` to `Database.php`.
 
 ### Deprecated

@@ -3,8 +3,8 @@
 use FaithGuard\Auth\Csrf;
 use FaithGuard\Seo\SiteUrls;
 
-require_once __DIR__ . '/src/Auth/Csrf.php';
-require_once __DIR__ . '/src/Seo/SiteUrls.php';
+require_once __DIR__ . '/api/Auth/Csrf.php';
+require_once __DIR__ . '/api/Seo/SiteUrls.php';
 
 $configuration = Csrf::configuration();
 Csrf::applyTransportSecurityHeaders($configuration);

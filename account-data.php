@@ -5,9 +5,9 @@ use FaithGuard\Database\ConnectionFactory;
 use FaithGuard\Repository\EncryptedDataRepository;
 use FaithGuard\Security\EncryptedField;
 
-require_once __DIR__ . '/src/Auth/bootstrap.php';
-require_once __DIR__ . '/src/Repository/EncryptedDataRepository.php';
-require_once __DIR__ . '/src/Security/EncryptedField.php';
+require_once __DIR__ . '/api/Auth/bootstrap.php';
+require_once __DIR__ . '/api/Repository/EncryptedDataRepository.php';
+require_once __DIR__ . '/api/Security/EncryptedField.php';
 
 Csrf::applyTransportSecurityHeaders();
 header('X-Robots-Tag: noindex, nofollow');

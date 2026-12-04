@@ -33,11 +33,11 @@ Read me first. Keep short. Tick `[x]` then prune.
 
 ## Pending owner confirmation (defaults applied)
 - [ ] Bootstrap self-hosted vs CDN (D25)   - [ ] keep `/resources.php` + `/quiz.php` aliases only (D28)
-- [ ] `src/Security` stays separate (D24/D26) - [ ] single `main.scss` vs partials (D27)
+- [ ] `api/Security` stays separate (D24/D26) - [ ] single `main.scss` vs partials (D27)
 - [ ] Guest `/account/data` → 404 (default)
 
 ## Refactor 2026-12-04 (commit after each step)
-- [ ] 1 `git mv src api`; update autoload, requires, docs; no `src/` left
+- [x] 1 Implementation directory moved to `api`; autoload, requires, and docs updated
 - [ ] 2 `bootstrap.php` → `api/init.php`; Bootstrap 5 in head/footer partials
 - [ ] 3 Room slugs: migration 005, `RoomRepository::findBySlug`, routes, links, sitemap from DB
 - [ ] 4 Resources from DB: migration 006 + seed, `ResourceRepository`, filters, empty state, `/resources/{slug}`
