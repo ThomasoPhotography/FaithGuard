@@ -33,7 +33,7 @@ Read me first. Keep short. Tick `[x]` then prune.
 
 ## Pending owner confirmation (defaults applied)
 - [x] Bootstrap 5 self-hosted under `assets/vendor/bootstrap/`; imported in head/footer partials (D25)
-- [ ] Keep `/resources.php` + `/quiz.php` aliases only (D28)
+- [x] Keep `/resources.php` + `/quiz.php` aliases only (D28)
 - [ ] `api/Security` stays separate (D24/D26) - [ ] single `main.scss` vs partials (D27)
 - [ ] Guest `/account/data` → 404 (default)
 
@@ -42,7 +42,7 @@ Read me first. Keep short. Tick `[x]` then prune.
 - [x] 2 `api/init.php`; Bootstrap 5 imported in head/footer from local vendor assets
 - [x] 3 Room slugs: migration 005, `RoomRepository::findBySlug`, routes, links, sitemap from DB
 - [x] 4 Resources from DB: migration 006 + seed, `ResourceRepository`, filters, empty state, `/resources/{slug}`
-- [ ] 5 Hidden routes + admin 404 + `Visitor` (automated = guest); robots without private paths
+- [x] 5 Hidden routes + admin 404 + `Visitor` (automated = guest); robots without private paths
 - [ ] 6 Assets; `main.scss` → `main.css`; remove old CSS
 - [ ] 7 Run full route matrix + `php -l` on every file
 - [ ] 8 (owner approval only) consolidate db files (D26)

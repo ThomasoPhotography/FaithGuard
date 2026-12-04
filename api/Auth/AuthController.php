@@ -58,7 +58,7 @@ final class AuthController
             $options .= '</optgroup>';
         }
 
-        return '<form method="post" action="/auth.php?route=register" accept-charset="UTF-8" data-auth-form="register">'
+        return '<form method="post" action="/auth?route=register" accept-charset="UTF-8" data-auth-form="register">'
             . Csrf::field()
             . '<label for="register-email">Email</label>'
             . '<input id="register-email" name="email" type="email" maxlength="254" required autocomplete="email">'

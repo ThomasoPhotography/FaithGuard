@@ -7,9 +7,33 @@ $requestPath = parse_url($requestUri, PHP_URL_PATH);
 $path = is_string($requestPath) ? rawurldecode($requestPath) : '/';
 $path = str_replace('\\', '/', $path);
 
+require_once __DIR__ . '/api/Auth/Visitor.php';
+
+if (\FaithGuard\Auth\Visitor::isAutomated()) {
+    if (\FaithGuard\Auth\Visitor::isPrivatePath($path)) {
+        http_response_code(404);
+        require __DIR__ . '/404.php';
+        exit;
+    }
+
+    if (
+        \FaithGuard\Auth\Visitor::isAuthPath($path)
+        || strtoupper(isset($_SERVER['REQUEST_METHOD']) && is_string($_SERVER['REQUEST_METHOD'])
+            ? $_SERVER['REQUEST_METHOD']
+            : 'GET') !== 'GET'
+    ) {
+        http_response_code(403);
+        header('Content-Type: text/plain; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo 'Automated visitors may only access public pages using GET.';
+        exit;
+    }
+}
+
 if (
     strpos($path, "\0") !== false
-    || preg_match('#^/(?:db|\.git|\.github)(?:/|$)#i', $path) === 1
+    || preg_match('#^/(?:partials|api|db|\.git|\.github|\.claude)(?:/|$)#i', $path) === 1
+    || preg_match('/\.scss\z/i', $path) === 1
 ) {
     http_response_code(404);
     require __DIR__ . '/404.php';
@@ -20,29 +44,19 @@ $routes = [
     '/' => 'index.php',
     '/rooms' => 'rooms.php',
     '/sitemap.xml' => 'sitemap.php',
-    '/sitemap.php' => 'sitemap.php',
     '/robots.txt' => 'robots.php',
-    '/robots.php' => 'robots.php',
     '/llms.txt' => 'llms.php',
-    '/llms.php' => 'llms.php',
     '/legal/privacy' => 'legal/privacy.php',
-    '/legal/privacy.php' => 'legal/privacy.php',
     '/legal/cookies' => 'legal/cookies.php',
     '/legal/cookie' => 'legal/cookies.php',
-    '/legal/cookie.php' => 'legal/cookies.php',
-    '/legal/cookies.php' => 'legal/cookies.php',
     '/legal/terms' => 'legal/terms.php',
-    '/legal/terms.php' => 'legal/terms.php',
     '/auth' => 'auth.php',
-    '/auth.php' => 'auth.php',
     '/resources' => 'resources.php',
     '/resources.php' => 'resources.php',
     '/quiz' => 'quiz.php',
     '/quiz.php' => 'quiz.php',
     '/admin/policies' => 'policy-editor.php',
-    '/admin/policies.php' => 'policy-editor.php',
     '/account/data' => 'account-data.php',
-    '/account/data.php' => 'account-data.php',
 ];
 
 if (isset($routes[$path])) {
@@ -115,7 +129,8 @@ if (PHP_SAPI === 'cli-server') {
         && is_file($candidate)
         && $rootPrefix !== ''
         && stripos($candidate, $rootPrefix) === 0
-        && preg_match('#(?:^|/)(?:db|\.git|\.github)(?:/|$)#i', str_replace('\\', '/', $candidate)) !== 1
+        && preg_match('#(?:^|/)(?:partials|api|db|\.git|\.github|\.claude)(?:/|$)#i', str_replace('\\', '/', $candidate)) !== 1
+        && preg_match('/\.(?:php|scss)\z/i', $candidate) !== 1
     ) {
         return false;
     }

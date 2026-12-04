@@ -4,6 +4,8 @@ namespace FaithGuard\Auth;
 
 use RuntimeException;
 
+require_once __DIR__ . '/Visitor.php';
+
 final class Csrf
 {
     private static $configuration;
@@ -36,6 +38,12 @@ final class Csrf
     public static function startSession(?array $config = null): void
     {
         $config = $config === null ? self::configuration() : $config;
+        self::applyTransportSecurityHeaders($config);
+
+        if (Visitor::isAutomated()) {
+            return;
+        }
+
         $sessionConfig = isset($config['session']) && is_array($config['session'])
             ? $config['session']
             : [];
@@ -50,8 +58,6 @@ final class Csrf
         if (!in_array($sameSite, ['Lax', 'Strict', 'None'], true)) {
             $sameSite = 'Lax';
         }
-
-        self::applyTransportSecurityHeaders($config);
 
         if (session_status() === PHP_SESSION_ACTIVE) {
             return;
@@ -126,6 +132,9 @@ final class Csrf
 
     public static function token(): string
     {
+        if (Visitor::isAutomated()) {
+            throw new RuntimeException('Automated visitors do not receive CSRF tokens.');
+        }
         if (session_status() !== PHP_SESSION_ACTIVE) {
             throw new RuntimeException('An active session is required to mint a CSRF token.');
         }
@@ -139,7 +148,8 @@ final class Csrf
     public static function verify($submittedToken): bool
     {
         if (
-            session_status() !== PHP_SESSION_ACTIVE
+            Visitor::isAutomated()
+            || session_status() !== PHP_SESSION_ACTIVE
             || !isset($_SESSION['csrf_token'])
             || !is_string($_SESSION['csrf_token'])
             || !is_string($submittedToken)

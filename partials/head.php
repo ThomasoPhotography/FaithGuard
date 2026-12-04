@@ -6,18 +6,38 @@ require_once __DIR__ . '/../api/Seo/SiteUrls.php';
 use FaithGuard\Auth\Csrf;
 use FaithGuard\Seo\SiteUrls;
 
-Csrf::startSession();
-if (
-    (!isset($faithguardSessionValidated) || $faithguardSessionValidated !== true)
-    && (!isset($faithguardSessionValidationUnavailable) || $faithguardSessionValidationUnavailable !== true)
-) {
-    try {
-        faithguard_authenticated_user_id();
-        $faithguardSessionValidated = true;
-    } catch (PDOException $exception) {
-        error_log('FaithGuard could not validate the current session because the database is unavailable.');
-        $faithguardSessionValidationUnavailable = true;
-        http_response_code(503);
+$faithguardAutomatedVisitor = \FaithGuard\Auth\Visitor::isAutomated();
+$faithguardCurrentUserId = null;
+$faithguardIsAdmin = isset($faithguardIsAdmin) && $faithguardIsAdmin === true;
+if (!$faithguardAutomatedVisitor) {
+    Csrf::startSession();
+    if (
+        (!isset($faithguardSessionValidated) || $faithguardSessionValidated !== true)
+        && (!isset($faithguardSessionValidationUnavailable) || $faithguardSessionValidationUnavailable !== true)
+    ) {
+        try {
+            $faithguardCurrentUserId = faithguard_authenticated_user_id();
+            $faithguardSessionValidated = true;
+        } catch (PDOException $exception) {
+            error_log('FaithGuard could not validate the current session because the database is unavailable.');
+            $faithguardSessionValidationUnavailable = true;
+            http_response_code(503);
+        }
+    } elseif (isset($_SESSION['user_id']) && is_numeric($_SESSION['user_id'])) {
+        $faithguardCurrentUserId = (int) $_SESSION['user_id'];
+    }
+
+    if (!$faithguardIsAdmin && $faithguardCurrentUserId !== null) {
+        try {
+            require_once __DIR__ . '/../api/Repository/PermissionRepository.php';
+            $permissions = new \FaithGuard\Repository\PermissionRepository(
+                \FaithGuard\Database\ConnectionFactory::fromConfig(Csrf::configuration())
+            );
+            $faithguardIsAdmin = $permissions->hasPermission($faithguardCurrentUserId, 'policy.publish');
+        } catch (PDOException $exception) {
+            error_log('FaithGuard could not validate administrative navigation access.');
+            $faithguardIsAdmin = false;
+        }
     }
 }
 
@@ -62,7 +82,9 @@ if (!$pageIndexable && !headers_sent()) {
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <meta name="description" content="<?= htmlspecialchars($pageDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+    <?php if (!$faithguardAutomatedVisitor): ?>
     <meta name="csrf-token" content="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+    <?php endif; ?>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FaithGuard">
     <meta property="og:title" content="<?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
