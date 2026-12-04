@@ -46,9 +46,8 @@ try {
 }
 $faithguardSessionValidated = true;
 if ($userId === null) {
-    http_response_code(401);
-    header('Content-Type: text/plain; charset=utf-8');
-    echo 'Sign in to manage your private data.';
+    http_response_code(404);
+    require __DIR__ . '/404.php';
     exit;
 }
 
