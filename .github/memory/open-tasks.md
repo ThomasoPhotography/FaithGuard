@@ -40,7 +40,7 @@ Read me first. Keep short. Tick `[x]` then prune.
 ## Refactor 2026-12-04 (commit after each step)
 - [x] 1 Implementation directory moved to `api`; autoload, requires, and docs updated
 - [x] 2 `api/init.php`; Bootstrap 5 imported in head/footer from local vendor assets
-- [ ] 3 Room slugs: migration 005, `RoomRepository::findBySlug`, routes, links, sitemap from DB
+- [x] 3 Room slugs: migration 005, `RoomRepository::findBySlug`, routes, links, sitemap from DB
 - [ ] 4 Resources from DB: migration 006 + seed, `ResourceRepository`, filters, empty state, `/resources/{slug}`
 - [ ] 5 Hidden routes + admin 404 + `Visitor` (automated = guest); robots without private paths
 - [ ] 6 Assets; `main.scss` → `main.css`; remove old CSS

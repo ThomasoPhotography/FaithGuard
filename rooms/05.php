@@ -1,8 +1,9 @@
 <?php
 $pageTitle = 'Room 05: The Saints | FaithGuard';
 $pageDescription = 'Learn from the faithful witness of the saints.';
-$canonicalPath = '/rooms/05';
-$breadcrumbs = [['label' => 'Home', 'href' => '/'], ['label' => 'Rooms', 'href' => '/rooms'], ['label' => 'The Saints', 'href' => '/rooms/05']];
+$roomSlug = isset($canonicalRoomSlug) && is_string($canonicalRoomSlug) ? $canonicalRoomSlug : 'the-saints';
+$canonicalPath = '/rooms/' . $roomSlug;
+$breadcrumbs = [['label' => 'Home', 'href' => '/'], ['label' => 'Rooms', 'href' => '/rooms'], ['label' => 'The Saints', 'href' => $canonicalPath]];
 require __DIR__ . '/../partials/head.php'; require __DIR__ . '/../partials/header.php';
 ?>
 <main id="main-content" tabindex="-1"><?php require __DIR__ . '/../partials/breadcrumbs.php'; ?>

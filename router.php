@@ -39,22 +39,6 @@ $routes = [
     '/resources.php' => 'resources.php',
     '/quiz' => 'quiz.php',
     '/quiz.php' => 'quiz.php',
-    '/rooms/01' => 'rooms/01.php',
-    '/rooms/01.php' => 'rooms/01.php',
-    '/rooms/02' => 'rooms/02.php',
-    '/rooms/02.php' => 'rooms/02.php',
-    '/rooms/03' => 'rooms/03.php',
-    '/rooms/03.php' => 'rooms/03.php',
-    '/rooms/04' => 'rooms/04.php',
-    '/rooms/04.php' => 'rooms/04.php',
-    '/rooms/05' => 'rooms/05.php',
-    '/rooms/05.php' => 'rooms/05.php',
-    '/rooms/06' => 'rooms/06.php',
-    '/rooms/06.php' => 'rooms/06.php',
-    '/rooms/07' => 'rooms/07.php',
-    '/rooms/07.php' => 'rooms/07.php',
-    '/rooms/08' => 'rooms/08.php',
-    '/rooms/08.php' => 'rooms/08.php',
     '/admin/policies' => 'policy-editor.php',
     '/admin/policies.php' => 'policy-editor.php',
     '/account/data' => 'account-data.php',
@@ -66,6 +50,32 @@ if (isset($routes[$path])) {
     if (is_file($target)) {
         require $target;
         exit;
+    }
+}
+
+if (preg_match('#\A/rooms/([a-z0-9-]+)\z#', $path, $roomRoute) === 1) {
+    require_once __DIR__ . '/api/Auth/Csrf.php';
+    require_once __DIR__ . '/api/Database/ConnectionFactory.php';
+    require_once __DIR__ . '/api/Repository/RoomRepository.php';
+
+    try {
+        $configuration = \FaithGuard\Auth\Csrf::configuration();
+        \FaithGuard\Auth\Csrf::applyTransportSecurityHeaders($configuration);
+        $pdo = \FaithGuard\Database\ConnectionFactory::fromConfig($configuration);
+        $room = (new \FaithGuard\Repository\RoomRepository($pdo))->findBySlug($roomRoute[1]);
+    } catch (Throwable $exception) {
+        error_log('FaithGuard could not load a room because the database is unavailable.');
+        require __DIR__ . '/partials/service-unavailable.php';
+        exit;
+    }
+
+    if ($room !== null) {
+        $roomId = (int) $room['id'];
+        if ($roomId >= 1 && $roomId <= 8) {
+            $canonicalRoomSlug = $room['slug'];
+            require __DIR__ . '/rooms/' . sprintf('%02d', $roomId) . '.php';
+            exit;
+        }
     }
 }
 
