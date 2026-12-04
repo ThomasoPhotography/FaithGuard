@@ -79,6 +79,29 @@ if (preg_match('#\A/rooms/([a-z0-9-]+)\z#', $path, $roomRoute) === 1) {
     }
 }
 
+if (preg_match('#\A/resources/([a-z0-9-]+)\z#', $path, $resourceRoute) === 1) {
+    require_once __DIR__ . '/api/Auth/Csrf.php';
+    require_once __DIR__ . '/api/Database/ConnectionFactory.php';
+    require_once __DIR__ . '/api/Repository/ResourceRepository.php';
+
+    try {
+        $configuration = \FaithGuard\Auth\Csrf::configuration();
+        \FaithGuard\Auth\Csrf::applyTransportSecurityHeaders($configuration);
+        $resource = (new \FaithGuard\Repository\ResourceRepository(
+            \FaithGuard\Database\ConnectionFactory::fromConfig($configuration)
+        ))->findBySlug($resourceRoute[1]);
+    } catch (Throwable $exception) {
+        error_log('FaithGuard could not load a resource because the database is unavailable.');
+        require __DIR__ . '/partials/service-unavailable.php';
+        exit;
+    }
+
+    if ($resource !== null) {
+        require __DIR__ . '/resource-detail.php';
+        exit;
+    }
+}
+
 if (PHP_SAPI === 'cli-server') {
     $root = realpath(__DIR__);
     $relativePath = ltrim($path, '/');

@@ -1,21 +1,27 @@
 <?php
+
+use FaithGuard\Auth\Csrf;
+use FaithGuard\Database\ConnectionFactory;
+use FaithGuard\Repository\ResourceRepository;
+
+require_once __DIR__ . '/api/Auth/Csrf.php';
+require_once __DIR__ . '/api/Database/ConnectionFactory.php';
+require_once __DIR__ . '/api/Repository/ResourceRepository.php';
+
 $query = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
 $category = isset($_GET['category']) && is_string($_GET['category']) ? trim($_GET['category']) : '';
 
-$resources = [
-    ['title' => 'Lectio Divina Guide', 'category' => 'Prayer', 'description' => 'A simple rhythm for reading Scripture slowly and prayerfully.'],
-    ['title' => 'Creed Study Outline', 'category' => 'Doctrine', 'description' => 'An introduction to the structure and meaning of the Nicene Creed.'],
-    ['title' => 'Sacrament Overview', 'category' => 'Sacraments', 'description' => 'A concise guide to the signs and grace of the seven sacraments.'],
-    ['title' => 'Daily Examen', 'category' => 'Prayer', 'description' => 'A short evening practice of gratitude, attention, and renewed intention.'],
-    ['title' => 'Works of Mercy', 'category' => 'Service', 'description' => 'Practical prompts for corporal and spiritual mercy in daily life.'],
-];
-
-$filteredResources = array_values(array_filter($resources, function (array $resource) use ($query, $category): bool {
-    $matchesCategory = $category === '' || $resource['category'] === $category;
-    $haystack = strtolower($resource['title'] . ' ' . $resource['category'] . ' ' . $resource['description']);
-    $matchesQuery = $query === '' || strpos($haystack, strtolower($query)) !== false;
-    return $matchesCategory && $matchesQuery;
-}));
+try {
+    $resourceRepository = new ResourceRepository(
+        ConnectionFactory::fromConfig(Csrf::configuration())
+    );
+    $categories = $resourceRepository->categories();
+    $resources = $resourceRepository->listResources($query, $category);
+} catch (Throwable $exception) {
+    error_log('FaithGuard could not load resources because the database is unavailable.');
+    require __DIR__ . '/partials/service-unavailable.php';
+    exit;
+}
 
 $pageTitle = 'Resources | FaithGuard';
 $pageDescription = 'Browse FaithGuard guides for Scripture, doctrine, prayer, sacraments, and service.';
@@ -39,7 +45,12 @@ require __DIR__ . '/partials/header.php';
             <label class="c-visually-hidden" for="resource-category">Filter by category</label>
             <select id="resource-category" name="category">
                 <option value="">All categories</option>
-                <?php foreach (['Prayer', 'Doctrine', 'Sacraments', 'Service'] as $option): ?>
+                <?php if ($category !== '' && !in_array($category, $categories, true)): ?>
+                    <option value="<?= htmlspecialchars($category, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" selected>
+                        <?= htmlspecialchars($category, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                    </option>
+                <?php endif; ?>
+                <?php foreach ($categories as $option): ?>
                     <option value="<?= htmlspecialchars($option, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"<?= $category === $option ? ' selected' : '' ?>>
                         <?= htmlspecialchars($option, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                     </option>
@@ -48,14 +59,17 @@ require __DIR__ . '/partials/header.php';
             <button class="c-button c-button--primary" type="submit">Filter</button>
         </form>
         <div class="c-resource-grid">
-            <?php if ($filteredResources === []): ?>
-                <p>No resources match that search.</p>
+            <?php if ($resources === []): ?>
+                <div>
+                    <p>No resources match those filters yet. Try a different search or category.</p>
+                    <a class="c-button" href="/resources">Clear filters</a>
+                </div>
             <?php else: ?>
-                <?php foreach ($filteredResources as $resource): ?>
+                <?php foreach ($resources as $resource): ?>
                     <article class="c-resource-card">
                         <p class="c-eyebrow"><?= htmlspecialchars($resource['category'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-                        <h2><?= htmlspecialchars($resource['title'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></h2>
-                        <p><?= htmlspecialchars($resource['description'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+                        <h2><a href="/resources/<?= htmlspecialchars($resource['slug'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"><?= htmlspecialchars($resource['title'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a></h2>
+                        <p><?= htmlspecialchars($resource['summary'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
                     </article>
                 <?php endforeach; ?>
             <?php endif; ?>

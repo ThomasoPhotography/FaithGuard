@@ -41,7 +41,7 @@ Read me first. Keep short. Tick `[x]` then prune.
 - [x] 1 Implementation directory moved to `api`; autoload, requires, and docs updated
 - [x] 2 `api/init.php`; Bootstrap 5 imported in head/footer from local vendor assets
 - [x] 3 Room slugs: migration 005, `RoomRepository::findBySlug`, routes, links, sitemap from DB
-- [ ] 4 Resources from DB: migration 006 + seed, `ResourceRepository`, filters, empty state, `/resources/{slug}`
+- [x] 4 Resources from DB: migration 006 + seed, `ResourceRepository`, filters, empty state, `/resources/{slug}`
 - [ ] 5 Hidden routes + admin 404 + `Visitor` (automated = guest); robots without private paths
 - [ ] 6 Assets; `main.scss` → `main.css`; remove old CSS
 - [ ] 7 Run full route matrix + `php -l` on every file
