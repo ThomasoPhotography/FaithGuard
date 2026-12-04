@@ -10,6 +10,12 @@
 - Adopt plain CSS custom properties for FaithGuard styling.
 - Restructured decisions and open tasks.
 - Restructurement of agents, skills & memory.
+- Move source tree under api directory.
+- Rename API initializer and self-host Bootstrap.
+- Route formation rooms by database slugs.
+- Load resource listings and details from MySQL.
+- Hide routes and classify automated visitors.
+- Refactor API, routes, resources, and visitor access.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
@@ -19,7 +25,7 @@
 - Old files from v0.1.4-alpha in v0.1.4-beta.
 
 ### Fixed
-- N/A
+- Track self-hosted Bootstrap assets.
 
 ### Security
 - Harden member data and policy publishing controls.
