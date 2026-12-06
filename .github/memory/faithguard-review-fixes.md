@@ -42,6 +42,7 @@ Read .github/memory/open-tasks.md first. Then do the tasks below in order. Work 
    - grep finds no document-root bypass, legacy source paths, or direct bootstrap includes.
    - No JavaScript mints a CSRF token.
    - Growth answers and notes appear in no admin view, log or email.
+   - Closed or deleted accounts must not be distinguishable from unknown accounts through authentication responses; database uniqueness errors stay internal.
 
 7. FIX AND REPORT
    Fix only failures that fall inside tasks 1-6. Re-run the failing checks after each fix.

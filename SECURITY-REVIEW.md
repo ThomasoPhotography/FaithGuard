@@ -8,9 +8,9 @@ Step 6 release gate for `refactor/slugs-api-assets`, reviewed 2026-12-04.
 | Severity | Status | Location | Finding | Resolution |
 |----------|--------|----------|---------|------------|
 | LOW | Fixed | `api/Repository/ResourceRepository.php:22-24` | `%` and `_` were not escaped in resource search. | Added explicit `ESCAPE '!'` parameter and escaping. |
-| HIGH | Fixed | `db/config.php:26` | Active production cookie configuration could emit non-Secure cookies. | Production environment now forces Secure cookies and HSTS, independent of the local cookie flag. |
-| MEDIUM | Fixed | `404.php:1-10`; `policy-editor.php:45`; `partials/header.php:23-41` | Unauthorized policy access could produce auth-state-dependent 404 output. | 404 pages remove session cookies and omit auth/admin UI and CSRF metadata. |
-| MEDIUM | Fixed | `api/Auth/AuthController.php:115,148` | Duplicate registration and login failures could disclose account existence. | Registration and failed-login responses are now indistinguishable. |
+| LOW | Fixed | `api/Auth/Csrf.php:50,95,183-197` | A production cookie flag misconfiguration could weaken transport protection. | Production now forces Secure cookies and HSTS; the ignored local test config is marked `testing`. |
+| LOW | Fixed | `404.php:1-10`; `policy-editor.php:45`; `partials/header.php:23-41` | Unauthorized policy access could produce auth-state-dependent 404 output. | 404 pages remove session cookies and omit auth/admin UI and CSRF metadata. |
+| LOW | Fixed | `api/Auth/AuthController.php:113-126,151-156` | Registration/login handling could disclose whether an account exists or is closed. | The controller returns generic responses for duplicate registration and failed login; database uniqueness errors stay internal. This also applies if an account is later deleted. |
 
 ## Verification
 - All 49 eligible PHP files pass `php -l`.
@@ -22,6 +22,7 @@ Step 6 release gate for `refactor/slugs-api-assets`, reviewed 2026-12-04.
 - Forbidden source-path patterns return no matches.
 - Growth answers and notes remain encrypted and outside admin views, logs, and email paths.
 - `db/config.php` is git-ignored and not tracked.
+- There is no account-deletion endpoint; if one is added, preserve generic auth responses so a deleted/closed account cannot be distinguished from an unknown address.
 
 ## Gate
 `RELEASE: OK`

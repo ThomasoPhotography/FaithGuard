@@ -21,6 +21,7 @@
 - Migrate agents to flat Copilot format.
 - Record PHP syntax validation.
 - Consolidate site stylesheets.
+- Lower remediated security findings.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
