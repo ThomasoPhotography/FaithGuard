@@ -13,6 +13,8 @@ use Throwable;
 
 final class AuthController
 {
+    private const DUMMY_PASSWORD_HASH = '$2y$10$wOR.y5UzBL3qKXKCivVfPO2Q7y9DbjK.YCRsgeTbWjbz56cr3sInK';
+
     private $users;
     private $sessions;
     private $loginAttempts;
@@ -108,11 +110,12 @@ final class AuthController
             return $this->result(422, 'You must accept the terms to register.');
         }
 
+        $registrationMessage = 'If registration is available for this address, the request has been accepted.';
         try {
             $this->users->create($email, password_hash($password, PASSWORD_DEFAULT), $preferredBook);
         } catch (PDOException $exception) {
             if ($exception->getCode() === '23000') {
-                return $this->result(409, 'An account could not be created with those details.');
+                return $this->result(201, $registrationMessage);
             }
 
             return $this->result(500, 'Registration is temporarily unavailable.');
@@ -120,7 +123,7 @@ final class AuthController
             return $this->result(500, 'Registration is temporarily unavailable.');
         }
 
-        return $this->result(201, 'Account created.');
+        return $this->result(201, $registrationMessage);
     }
 
     public function login(array $input): array
@@ -145,7 +148,9 @@ final class AuthController
 
         $user = $this->users->findByEmail($email);
 
-        if ($user === null || !password_verify($password, $user['password_hash'])) {
+        $passwordHash = $user === null ? self::DUMMY_PASSWORD_HASH : $user['password_hash'];
+        $passwordMatches = password_verify($password, $passwordHash);
+        if ($user === null || !$passwordMatches) {
             $this->recordLoginFailure($identifierHash, $recentFailures);
             return $this->result(401, 'Email or password is incorrect.');
         }

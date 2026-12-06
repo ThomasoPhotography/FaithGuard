@@ -23,11 +23,11 @@ $csrfToken = !\FaithGuard\Auth\Visitor::isAutomated()
                 <li><a href="/rooms">Rooms</a></li>
                 <li><a href="/resources.php">Resources</a></li>
                 <li><a href="/quiz.php">Quiz</a></li>
-                <?php if (isset($faithguardIsAdmin) && $faithguardIsAdmin === true): ?>
+                <?php if (empty($faithguardNotFoundPage) && isset($faithguardIsAdmin) && $faithguardIsAdmin === true): ?>
                     <li><a href="/admin/policies">Policy editor</a></li>
                 <?php endif; ?>
             </ul>
-            <?php if (!\FaithGuard\Auth\Visitor::isAutomated()): ?>
+            <?php if (!\FaithGuard\Auth\Visitor::isAutomated() && empty($faithguardNotFoundPage)): ?>
             <div class="c-account-actions">
                 <?php if ($isSignedIn): ?>
                     <a class="c-button c-button--secondary" href="/account/data">Your private data</a>

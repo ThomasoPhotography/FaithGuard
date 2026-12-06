@@ -39,7 +39,7 @@ Read .github/memory/open-tasks.md first. Then do the tasks below in order. Work 
    - Logout with a valid token invalidates the DB session row, then destroys the PHP session.
    - An inactive user cannot log in.
    - Searching resources for "%" or "_" does not match everything.
-   - grep finds no DOCUMENT_ROOT, no src/ path and no bootstrap.php.
+   - grep finds no document-root bypass, legacy source paths, or direct bootstrap includes.
    - No JavaScript mints a CSRF token.
    - Growth answers and notes appear in no admin view, log or email.
 

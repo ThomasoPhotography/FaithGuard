@@ -11,10 +11,7 @@ $consentCookieName = isset($consentConfig['cookie_name']) && is_string($consentC
 $consentDays = isset($consentConfig['days']) && is_int($consentConfig['days'])
     ? max(1, min(365, $consentConfig['days']))
     : 7;
-$sessionConfig = isset($faithguardConfig['session']) && is_array($faithguardConfig['session'])
-    ? $faithguardConfig['session']
-    : [];
-$consentSecure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cookie_secure'] === true;
+$consentSecure = \FaithGuard\Auth\Csrf::secureCookiesEnabled($faithguardConfig);
 ?>
 <footer class="c-footer">
     <div class="c-footer__inner">
@@ -36,7 +33,7 @@ $consentSecure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cooki
     <p class="c-footer__copyright">&copy; <?= date('Y') ?> FaithGuard</p>
 </footer>
 
-<?php if (!\FaithGuard\Auth\Visitor::isAutomated()): ?>
+<?php if (!\FaithGuard\Auth\Visitor::isAutomated() && empty($faithguardNotFoundPage)): ?>
 <aside
     class="c-consent-banner"
     data-consent-banner

@@ -1,5 +1,10 @@
 <?php
 http_response_code(404);
+if (session_status() === PHP_SESSION_ACTIVE) {
+    session_write_close();
+}
+header_remove('Set-Cookie');
+$faithguardNotFoundPage = true;
 $pageTitle = 'Page not found | FaithGuard';
 $pageDescription = 'The page you requested could not be found.';
 $canonicalPath = '/404';

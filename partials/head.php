@@ -7,9 +7,10 @@ use FaithGuard\Auth\Csrf;
 use FaithGuard\Seo\SiteUrls;
 
 $faithguardAutomatedVisitor = \FaithGuard\Auth\Visitor::isAutomated();
+$faithguardNotFoundPage = isset($faithguardNotFoundPage) && $faithguardNotFoundPage === true;
 $faithguardCurrentUserId = null;
 $faithguardIsAdmin = isset($faithguardIsAdmin) && $faithguardIsAdmin === true;
-if (!$faithguardAutomatedVisitor) {
+if (!$faithguardAutomatedVisitor && !$faithguardNotFoundPage) {
     Csrf::startSession();
     if (
         (!isset($faithguardSessionValidated) || $faithguardSessionValidated !== true)
@@ -39,6 +40,8 @@ if (!$faithguardAutomatedVisitor) {
             $faithguardIsAdmin = false;
         }
     }
+} else {
+    Csrf::applyTransportSecurityHeaders();
 }
 
 $configuration = Csrf::configuration();
@@ -83,7 +86,7 @@ if (!$pageIndexable && !headers_sent()) {
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
     <meta name="description" content="<?= htmlspecialchars($pageDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
-    <?php if (!$faithguardAutomatedVisitor): ?>
+    <?php if (!$faithguardAutomatedVisitor && !$faithguardNotFoundPage): ?>
     <meta name="csrf-token" content="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <?php endif; ?>
     <meta property="og:type" content="website">

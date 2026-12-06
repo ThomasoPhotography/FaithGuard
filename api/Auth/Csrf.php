@@ -47,7 +47,7 @@ final class Csrf
         $sessionConfig = isset($config['session']) && is_array($config['session'])
             ? $config['session']
             : [];
-        $secure = isset($sessionConfig['cookie_secure']) && $sessionConfig['cookie_secure'] === true;
+        $secure = self::secureCookiesEnabled($config);
         $sessionName = self::sessionCookieName($config);
         $lifetime = isset($sessionConfig['lifetime']) && is_int($sessionConfig['lifetime'])
             ? max(0, $sessionConfig['lifetime'])
@@ -89,10 +89,10 @@ final class Csrf
     public static function applyTransportSecurityHeaders(?array $config = null): void
     {
         $config = $config === null ? self::configuration() : $config;
-        $secure = isset($config['session'])
-            && is_array($config['session'])
-            && isset($config['session']['cookie_secure'])
-            && $config['session']['cookie_secure'] === true;
+        $sessionConfig = isset($config['session']) && is_array($config['session'])
+            ? $config['session']
+            : [];
+        $secure = self::secureCookiesEnabled($config);
 
         if (!headers_sent()) {
             header("Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'");
@@ -178,5 +178,19 @@ final class Csrf
             'httponly' => $params['httponly'],
             'samesite' => isset($params['samesite']) ? $params['samesite'] : 'Lax',
         ]);
+    }
+
+    public static function secureCookiesEnabled(?array $config = null): bool
+    {
+        $config = $config === null ? self::configuration() : $config;
+        $sessionConfig = isset($config['session']) && is_array($config['session'])
+            ? $config['session']
+            : [];
+        $environment = isset($config['app']['env']) && is_string($config['app']['env'])
+            ? strtolower($config['app']['env'])
+            : '';
+
+        return $environment === 'production'
+            || (isset($sessionConfig['cookie_secure']) && $sessionConfig['cookie_secure'] === true);
     }
 }
