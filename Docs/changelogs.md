@@ -22,6 +22,8 @@
 - Record PHP syntax validation.
 - Consolidate site stylesheets.
 - Lower remediated security findings.
+- Align SCSS with PHP BEM classes.
+- Convert larger SCSS pixel values to rem.
 
 ### Deprecated
 - Init: redesign + recoding with agents.

@@ -46,10 +46,10 @@ require __DIR__ . '/partials/header.php';
         </div>
     </section>
 
-    <section class="c-rooms-section" id="rooms" aria-labelledby="rooms-title">
-        <div class="c-section-heading">
+    <section class="c-rooms__section" id="rooms" aria-labelledby="rooms-title">
+        <div class="c-section__heading">
             <p class="c-eyebrow">Explore</p>
-            <h2 id="rooms-title">Eight rooms</h2>
+            <h2 id="rooms-title" class="c-rooms__title">Eight rooms</h2>
         </div>
         <div class="c-room-grid">
             <?php foreach ($rooms as $room): ?>
@@ -60,11 +60,11 @@ require __DIR__ . '/partials/header.php';
                 }
                 $copy = $roomCopy[$roomId];
                 ?>
-                <article class="c-room-card" id="room-<?= htmlspecialchars($copy[0], ENT_QUOTES, 'UTF-8') ?>">
-                    <span class="c-room-card__badge" aria-label="Room <?= htmlspecialchars($copy[0], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($copy[0], ENT_QUOTES, 'UTF-8') ?></span>
-                    <h3><?= htmlspecialchars($copy[1], ENT_QUOTES, 'UTF-8') ?></h3>
-                    <p><?= htmlspecialchars($copy[2], ENT_QUOTES, 'UTF-8') ?></p>
-                    <a class="c-room-card__link" href="/rooms/<?= htmlspecialchars($room['slug'], ENT_QUOTES, 'UTF-8') ?>" aria-label="View <?= htmlspecialchars($copy[1], ENT_QUOTES, 'UTF-8') ?> room">Open room</a>
+                <article class="c-roomcard" id="room-<?= htmlspecialchars($copy[0], ENT_QUOTES, 'UTF-8') ?>">
+                    <span class="c-roomcard__badge" aria-label="Room <?= htmlspecialchars($copy[0], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($copy[0], ENT_QUOTES, 'UTF-8') ?></span>
+                    <h3 class="c-roomcard__title"><?= htmlspecialchars($copy[1], ENT_QUOTES, 'UTF-8') ?></h3>
+                    <p class="c-roomcard__description"><?= htmlspecialchars($copy[2], ENT_QUOTES, 'UTF-8') ?></p>
+                    <a class="c-roomcard__link" href="/rooms/<?= htmlspecialchars($room['slug'], ENT_QUOTES, 'UTF-8') ?>" aria-label="View <?= htmlspecialchars($copy[1], ENT_QUOTES, 'UTF-8') ?> room">Open room</a>
                 </article>
             <?php endforeach; ?>
         </div>

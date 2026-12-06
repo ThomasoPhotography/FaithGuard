@@ -10,16 +10,16 @@ $csrfToken = !\FaithGuard\Auth\Visitor::isAutomated()
 <body>
 <a class="c-skip-link" href="#main-content">Skip to main content</a>
 <header class="c-header">
-    <nav class="c-header__nav" aria-label="Primary navigation">
+    <nav class="c-nav c-header__nav" aria-label="Primary navigation">
         <a class="c-brand" href="/" aria-label="FaithGuard home">
-            <img src="/assets/uploads/FaithGuard_Primary_Logo.svg" alt="" width="44" height="44">
+            <img src="/assets/uploads/FaithGuard_Primary_Logo.svg" alt="FaithGuard logo" class="c-brand__logo">
             <span>FaithGuard</span>
         </a>
-        <button class="c-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
-            <span class="c-nav-toggle__label">Menu</span>
+        <button class="c-nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+            <span class="c-nav__toggle-label">Menu</span>
         </button>
         <div class="c-header__menu" id="primary-menu">
-            <ul class="c-nav-list">
+            <ul class="c-nav__list">
                 <li><a href="/rooms">Rooms</a></li>
                 <li><a href="/resources.php">Resources</a></li>
                 <li><a href="/quiz.php">Quiz</a></li>
@@ -28,7 +28,7 @@ $csrfToken = !\FaithGuard\Auth\Visitor::isAutomated()
                 <?php endif; ?>
             </ul>
             <?php if (!\FaithGuard\Auth\Visitor::isAutomated() && empty($faithguardNotFoundPage)): ?>
-            <div class="c-account-actions">
+            <div class="c-account__actions">
                 <?php if ($isSignedIn): ?>
                     <a class="c-button c-button--secondary" href="/account/data">Your private data</a>
                     <form method="post" action="/auth?route=logout">

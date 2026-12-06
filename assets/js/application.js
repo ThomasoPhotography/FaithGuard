@@ -1,14 +1,14 @@
 (() => {
     "use strict";
 
-    const navToggle = document.querySelector(".c-nav-toggle");
+    const navToggle = document.querySelector(".c-nav__toggle");
     const navMenu = document.querySelector(".c-header__menu");
 
     if (navToggle && navMenu) {
         navToggle.addEventListener("click", () => {
             const isOpen = navToggle.getAttribute("aria-expanded") === "true";
             navToggle.setAttribute("aria-expanded", String(!isOpen));
-            navMenu.classList.toggle("is-open", !isOpen);
+            navMenu.classList.toggle("c-header__menu--open", !isOpen);
         });
     }
 

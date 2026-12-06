@@ -36,7 +36,7 @@ Read me first. Keep short. Tick `[x]` then prune.
 - [x] Keep `/resources.php` + `/quiz.php` aliases only (D28)
 - [ ] Apply review patch for refactor task 1; `faithguard-review-fixes.patch` is absent.
 - [ ] Keep `api/Security` separate (D24/D26)
-- [x] Use one plain `assets/css/main.css`; no Sass build (D31)
+- [x] Use `assets/css/main.scss` as the styling source and compile `assets/css/main.css` (D35)
 - [x] Guest `/account/data` → 404 (default)
 - [x] Security gate 6: logout, inactive login, wildcard search, forbidden paths, CSRF, private-data privacy, uniform 404, secure cookies, and account-enumeration checks passed
 

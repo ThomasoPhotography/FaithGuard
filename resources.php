@@ -36,29 +36,29 @@ require __DIR__ . '/partials/header.php';
 ?>
 <main id="main-content" tabindex="-1">
     <?php require __DIR__ . '/partials/breadcrumbs.php'; ?>
-    <section class="c-page-section" aria-labelledby="resources-title">
+    <section class="c-pagesection c-resource" aria-labelledby="resources-title">
         <p class="c-eyebrow">Library</p>
-        <h1 id="resources-title">Resources</h1>
-        <form class="c-resource-toolbar" method="get" action="/resources" role="search">
-            <label class="c-visually-hidden" for="resource-query">Search resources</label>
-            <input id="resource-query" name="q" type="search" value="<?= htmlspecialchars($query, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" placeholder="Search resources">
-            <label class="c-visually-hidden" for="resource-category">Filter by category</label>
-            <select id="resource-category" name="category">
-                <option value="">All categories</option>
+        <h1 id="resources-title" class="c-resource__title">Resources</h1>
+        <form class="c-resource__toolbar" method="get" action="/resources" role="search">
+            <label class="u-visually-hidden" for="resource-query">Search resources</label>
+            <input id="resource-query" class="c-resource__query" name="q" type="search" value="<?= htmlspecialchars($query, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" placeholder="Search resources">
+            <label class="u-visually-hidden" for="resource-category">Filter by category</label>
+            <select id="resource-category" name="category" class="c-resource__category">
+                <option class="c-resource__option" value="">All categories</option>
                 <?php if ($category !== '' && !in_array($category, $categories, true)): ?>
-                    <option value="<?= htmlspecialchars($category, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" selected>
+                    <option class="c-resource__option" value="<?= htmlspecialchars($category, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" selected>
                         <?= htmlspecialchars($category, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                     </option>
                 <?php endif; ?>
                 <?php foreach ($categories as $option): ?>
-                    <option value="<?= htmlspecialchars($option, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"<?= $category === $option ? ' selected' : '' ?>>
+                    <option class="c-resource__option" value="<?= htmlspecialchars($option, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"<?= $category === $option ? ' selected' : '' ?>>
                         <?= htmlspecialchars($option, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                     </option>
                 <?php endforeach; ?>
             </select>
             <button class="c-button c-button--primary" type="submit">Filter</button>
         </form>
-        <div class="c-resource-grid">
+        <div class="c-resource__grid">
             <?php if ($resources === []): ?>
                 <div>
                     <p>No resources match those filters yet. Try a different search or category.</p>
@@ -66,7 +66,7 @@ require __DIR__ . '/partials/header.php';
                 </div>
             <?php else: ?>
                 <?php foreach ($resources as $resource): ?>
-                    <article class="c-resource-card">
+                    <article class="c-resource__card">
                         <p class="c-eyebrow"><?= htmlspecialchars($resource['category'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
                         <h2><a href="/resources/<?= htmlspecialchars($resource['slug'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"><?= htmlspecialchars($resource['title'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a></h2>
                         <p><?= htmlspecialchars($resource['summary'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>

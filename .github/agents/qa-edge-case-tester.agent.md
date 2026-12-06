@@ -26,6 +26,6 @@ Verify, do not redesign. You may run commands; you do not edit app code (report 
 
 ## Always
 
-- Read `.claude/memory/open-tasks.md` first; open only the files/lines needed.
-- Follow `.claude/CLAUDE.md` (tokens, security, complete-file output).
+- Read `.github/memory/open-tasks.md` first; open only the files/lines needed.
+- Follow `.github/skills/copilot-instructions.md` (tokens, security, complete-file output).
 - Reply ≤150 words (bullets `file:line — issue — fix`) unless returning full replacement files.
