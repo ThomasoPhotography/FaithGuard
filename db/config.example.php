@@ -1,13 +1,13 @@
 <?php
 
 return [
-    'app' => [
+    'web' => [
         'env' => 'development',
         'debug' => false,
         'base_url' => rtrim(getenv('FAITHGUARD_BASE_URL') ?: 'http://localhost', '/'),
         'indexing' => strtolower(trim((string) (getenv('FAITHGUARD_INDEXING') ?: 'off'))) === 'on',
         'root' => dirname(__DIR__),
-        'timezone' => 'UTC',
+        date_default_timezone_set('Europe/Brussels');,
     ],
     'db' => [
         'host' => '127.0.0.1',

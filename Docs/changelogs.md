@@ -24,6 +24,7 @@
 - Lower remediated security findings.
 - Align SCSS with PHP BEM classes.
 - Convert larger SCSS pixel values to rem.
+- Tasks, decisions and config.
 
 ### Deprecated
 - Init: redesign + recoding with agents.
